@@ -44,8 +44,6 @@ export default function FixedAspectRatioContainer({children, aspectRatio = 16 / 
         };
     }, []);
 
-    console.log(scale);
-
     return (
         <S.HorizontalContainer style={{
             aspectRatio: `${aspectRatio}`,
