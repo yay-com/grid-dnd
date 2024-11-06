@@ -22,9 +22,3 @@ export const ContentContainer = styled.div`
     bottom: 0;
     left: 0;
 `;
-
-export const Content = styled.div`
-    width: 100%;
-    height: 100%;
-    max-height: 100%;
-`;

@@ -9,7 +9,6 @@ type ContainerProps = {
 
 export default function FixedAspectRatioContainer({children, aspectRatio = 16 / 9, width = 1920}: ContainerProps) {
     const containerRef = useRef<HTMLDivElement>(null);
-    const contentRef = useRef<HTMLDivElement>(null);
 
     const [scale, setScale] = useState(1);
     const [contentPosition, setContentPosition] = useState({x: 0, y: 0});
@@ -64,15 +63,7 @@ export default function FixedAspectRatioContainer({children, aspectRatio = 16 / 
                         left: `${contentPosition.x}px`,
                     }}
                 >
-                    <S.Content
-                        ref={contentRef}
-                        style={{
-                            // transform: `scale(${scale})`,
-                            // transformOrigin: 'center center',
-                        }}
-                    >
-                        {children}
-                    </S.Content>
+                    {children}
                 </S.ContentContainer>
             </S.VerticalContainer>
         </S.HorizontalContainer>
