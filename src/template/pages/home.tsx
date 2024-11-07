@@ -74,9 +74,6 @@ export default function Home() {
         })
     };
 
-    console.log(items)
-
-
     const onAddItem = () => {
         const item = newItem();
         if (!item) return;

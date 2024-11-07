@@ -22,6 +22,7 @@ export const GridDotContainer = styled.div`
     align-content: space-between;
     width: 100%;
     height: 100%;
+    pointer-events: none;
 `;
 
 export const GridDot = styled.div`
