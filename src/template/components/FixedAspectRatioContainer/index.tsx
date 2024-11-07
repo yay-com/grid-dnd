@@ -42,7 +42,7 @@ export default function FixedAspectRatioContainer({children, aspectRatio = 16 / 
         return () => {
             window.removeEventListener('resize', handleResize);
         };
-    }, []);
+    }, [width, aspectRatio]);
 
     return (
         <S.HorizontalContainer style={{

@@ -38,8 +38,8 @@ export default function Group({
 
     const parentContainer = containerRef?.current;
     const parentBoundingRect = parentContainer?.getBoundingClientRect();
-    const parentContainerWidth = parentBoundingRect?.width ? parentBoundingRect?.width - 24 : 0;
-    const parentContainerHeight = parentBoundingRect?.height ? parentBoundingRect?.height - 24 : 0;
+    const parentContainerWidth = parentBoundingRect?.width ? parentBoundingRect?.width - 12 : 0;
+    const parentContainerHeight = parentBoundingRect?.height ? parentBoundingRect?.height - 12 : 0;
 
     const widthPercentage = (width / columns) * 100;
     const heightPercentage = (height / rows) * 100;

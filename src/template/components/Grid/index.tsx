@@ -4,6 +4,7 @@ import {GridContextType, GridGroup, GridProvider} from "@components/Grid/context
 import Group from "@components/Grid/Group";
 import {useAspectRatioContext} from "@components/FixedAspectRatioContainer/context";
 import GridBackground from "@components/Grid/GridBackground";
+import DropPreview from "@components/Grid/DropPreview";
 
 export type GridProps = {
     columns: number;
@@ -72,6 +73,7 @@ export default function Grid({columns, rows, groups, onChange}: GridProps) {
             <S.GridWrapper>
                 <S.GridContainer ref={containerRef}>
                     <GridBackground/>
+                    <DropPreview containerRef={containerRef}/>
                     {groups.map((group) => (
                         <Group {...group} containerRef={containerRef} key={group.index}/>
                     ))}
