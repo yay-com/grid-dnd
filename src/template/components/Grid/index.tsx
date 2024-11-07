@@ -3,6 +3,7 @@ import {useEffect, useRef, useState} from "react";
 import {GridContextType, GridGroup, GridProvider} from "@components/Grid/context";
 import Group from "@components/Grid/Group";
 import {useAspectRatioContext} from "@components/FixedAspectRatioContainer/context";
+import GridBackground from "@components/Grid/GridBackground";
 
 export type GridProps = {
     columns: number;
@@ -51,12 +52,18 @@ export default function Grid({columns, rows, groups, onChange}: GridProps) {
             }))
         }
 
-        container.addEventListener('mousemove', onMouseMove);
+        const onMouseLeave = () => {
+            setCurrentlyOver(null);
+        }
+
+        window.addEventListener('mousemove', onMouseMove);
+        container.addEventListener('mouseleave', onMouseLeave);
 
         return () => {
-            container.removeEventListener('mousemove', onMouseMove);
+            window.removeEventListener('mousemove', onMouseMove);
+            container.removeEventListener('mouseleave', onMouseLeave);
         }
-    }, [scale])
+    }, [scale]);
 
     return (
         <GridProvider currentlyOver={currentlyOver} currentlyDragging={currentlyDragging} groups={groups}
@@ -64,16 +71,7 @@ export default function Grid({columns, rows, groups, onChange}: GridProps) {
                       setCurrentlyOver={setCurrentlyOver}>
             <S.GridWrapper>
                 <S.GridContainer ref={containerRef}>
-                    <S.GridDotContainer
-                        style={{
-                            gridTemplateColumns: `repeat(${columns + 1}, 12px)`,
-                            gridTemplateRows: `repeat(${rows + 1}, 12px)`,
-                        }}
-                    >
-                        {Array.from({length: (columns + 1) * (rows + 1)}).map((_, index) => (
-                            <S.GridDot key={index}/>
-                        ))}
-                    </S.GridDotContainer>
+                    <GridBackground/>
                     {groups.map((group) => (
                         <Group {...group} containerRef={containerRef} key={group.index}/>
                     ))}

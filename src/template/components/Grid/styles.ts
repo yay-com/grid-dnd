@@ -14,20 +14,7 @@ export const GridContainer = styled.div`
     width: 100%;
     height: 100%;
     position: relative;
-`;
-
-export const GridDotContainer = styled.div`
-    display: grid;
-    justify-content: space-between;
-    align-content: space-between;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-`;
-
-export const GridDot = styled.div`
-    background: grey;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 `;

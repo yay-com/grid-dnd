@@ -1,4 +1,4 @@
-import {GridGroup, useGridContext} from "@components/Grid/context";
+import {GridGroup, useGridContext, useGridSpaceAvailable} from "@components/Grid/context";
 import * as S from "./styles";
 import {useEffect, useRef, useState} from "react";
 import {useAspectRatioContext} from "@components/FixedAspectRatioContainer/context";
@@ -16,8 +16,10 @@ export default function Group({
                                   height,
                                   containerRef,
                               }: GroupProps) {
-    const {columns, rows, currentlyDragging, setCurrentlyDragging} = useGridContext();
+    const {columns, rows, currentlyDragging, setCurrentlyDragging, currentlyOver} = useGridContext();
     const {scale, contentPosition} = useAspectRatioContext();
+
+    const spaceAvailable = useGridSpaceAvailable();
 
     const startX = (x / columns) * 100;
     const startY = (y / rows) * 100;
@@ -36,14 +38,14 @@ export default function Group({
 
     const parentContainer = containerRef?.current;
     const parentBoundingRect = parentContainer?.getBoundingClientRect();
-    const parentContainerWidth = parentBoundingRect?.width || 0;
-    const parentContainerHeight = parentBoundingRect?.height || 0;
+    const parentContainerWidth = parentBoundingRect?.width ? parentBoundingRect?.width - 24 : 0;
+    const parentContainerHeight = parentBoundingRect?.height ? parentBoundingRect?.height - 24 : 0;
 
     const widthPercentage = (width / columns) * 100;
     const heightPercentage = (height / rows) * 100;
 
-    const visibleStartX = (startX / 100) * (parentContainerWidth / scale);
-    const visibleStartY = (startY / 100) * (parentContainerHeight / scale)
+    const visibleStartX = (startX / 100) * (parentContainerWidth / scale) + (startX / 6 * scale);
+    const visibleStartY = (startY / 100) * (parentContainerHeight / scale) + (startY / 6 * scale);
 
     const onMouseMove = (e: MouseEvent) => {
         if (!mouseIsDown) return;
@@ -69,7 +71,9 @@ export default function Group({
         // Enables dragging after holding down for 100ms
         // mouseDownTimeout.current = setTimeout(() => {
         //     setHasTransition(true);
-        //     setIsDragging(true);
+        //     setCurrentlyDragging({
+        //         group: index
+        //     });
         //     setXPos((e.clientX / scale) + (contentPosition.x / scale) - dragOffset.x);
         //
         //
@@ -77,17 +81,25 @@ export default function Group({
         // }, 100);
     };
 
-    const handleMouseUp = () => {
+    const onMouseUp = () => {
         if (mouseIsDown) {
             if (mouseDownTimeout.current) {
                 clearTimeout(mouseDownTimeout.current);
             }
+
             setHasTransition(true);
             setCurrentlyDragging(null);
             setMouseIsDown(false);
             setXPos(startX);
             setYPos(startY);
-            setTimeout(() => setHasTransition(false), 200); // Remove transition after snap back
+            setTimeout(() => setHasTransition(false), 200);
+
+            if (!currentlyOver) return;
+
+            const {x, y} = currentlyOver;
+
+            console.log(x, y)
+
         }
     };
 
@@ -101,15 +113,15 @@ export default function Group({
 
     useEffect(() => {
         if (mouseIsDown) {
-            window.addEventListener('mouseup', handleMouseUp);
+            window.addEventListener('mouseup', onMouseUp);
             window.addEventListener('mousemove', onMouseMove);
         } else {
-            window.removeEventListener('mouseup', handleMouseUp);
+            window.removeEventListener('mouseup', onMouseUp);
             window.removeEventListener('mousemove', onMouseMove);
         }
 
         return () => {
-            window.removeEventListener('mouseup', handleMouseUp);
+            window.removeEventListener('mouseup', onMouseUp);
         };
     }, [mouseIsDown]);
 
@@ -134,15 +146,14 @@ export default function Group({
         };
     }, [isDragging, dragOffset, contentPosition, scale]);
 
-
     return (
         <S.Group
             ref={groupRef}
             onMouseDown={onMouseDown as unknown as undefined}
             style={{
                 transform: translateValue(),
-                width: `${widthPercentage}%`,
-                height: `${heightPercentage}%`,
+                width: `calc(${widthPercentage}% + ${12 * scale}px)`,
+                height: `calc(${heightPercentage}% + ${12 * scale}px)`,
                 position: 'absolute',
                 transition: hasTransition ? 'transform 0.15s ease-out, box-shadow 0.15s ease-out' : 'box-shadow 0.15s ease-out',
             }}

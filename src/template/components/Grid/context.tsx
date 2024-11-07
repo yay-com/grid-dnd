@@ -54,6 +54,30 @@ export const useGridContext = () => {
     return context;
 }
 
+export const useGridSpaceAvailable = () => {
+    const {groups, columns, rows} = useGridContext();
+
+    return ({x, y, width, height, groupIndex}: {
+        x: number, y: number, width: number, height: number, groupIndex: GridGroup['index']
+    }) => {
+        // check if in bounds of grid
+        if (x < 0 || y < 0 || x + width > columns || y + height > rows) {
+            return false;
+        }
+
+        // check if any of the spaces are taken by a different group
+        for (let i = x; i < x + width; i++) {
+            for (let j = y; j < y + height; j++) {
+                if (groups.some(group => group.index !== groupIndex && group.x <= i && group.x + group.width > i && group.y <= j && group.y + group.height > j)) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+}
+
 export const GridProvider = ({
                                  children,
                                  groups,

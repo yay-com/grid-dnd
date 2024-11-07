@@ -9,9 +9,6 @@ export const Button = styled.button`
     &:hover {
         background: grey;
     }
-    position: fixed;
-    top: 0;
-    right: 0;
 `;
 
 export const Home = styled.div`
