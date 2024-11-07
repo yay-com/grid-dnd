@@ -1,11 +1,5 @@
 import {GridGroup, useGridContext} from "@components/Grid/context";
 
-// groups: {x, y, width, height, index: number}[]
-// columns: number,
-// rows: number,
-// currentlyDragging: {group: number} | null
-// currentlyOver: {x: number, y: number} | null
-
 export default function useClosestAvailableGridSpace() {
     const {columns, rows, groups} = useGridContext();
 

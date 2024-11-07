@@ -18,6 +18,7 @@ export type GridGroup = {
 
 export type GridContextType = {
     groups: GridGroup[],
+    onChange: React.Dispatch<React.SetStateAction<GridGroup[]>>,
     currentlyOver: {
         x: number,
         y: number,
@@ -36,6 +37,7 @@ export type GridContextType = {
 
 const GridContext = createContext<GridContextType>({
     groups: [],
+    onChange: () => null,
     currentlyOver: null,
     currentlyDragging: null,
     setCurrentlyOver: () => {
@@ -54,33 +56,10 @@ export const useGridContext = () => {
     return context;
 }
 
-export const useGridSpaceAvailable = () => {
-    const {groups, columns, rows} = useGridContext();
-
-    return ({x, y, width, height, groupIndex}: {
-        x: number, y: number, width: number, height: number, groupIndex: GridGroup['index']
-    }) => {
-        // check if in bounds of grid
-        if (x < 0 || y < 0 || x + width > columns || y + height > rows) {
-            return false;
-        }
-
-        // check if any of the spaces are taken by a different group
-        for (let i = x; i < x + width; i++) {
-            for (let j = y; j < y + height; j++) {
-                if (groups.some(group => group.index !== groupIndex && group.x <= i && group.x + group.width > i && group.y <= j && group.y + group.height > j)) {
-                    return false;
-                }
-            }
-        }
-
-        return true;
-    }
-}
-
 export const GridProvider = ({
                                  children,
                                  groups,
+                                 onChange,
                                  currentlyOver,
                                  currentlyDragging,
                                  columns,
@@ -89,7 +68,8 @@ export const GridProvider = ({
                                  setCurrentlyDragging
                              }: {
     children: React.ReactNode,
-    groups: GridGroup[],
+    onChange: GridContextType['onChange'],
+    groups: GridContextType['groups'],
     currentlyOver: GridContextType['currentlyOver'],
     setCurrentlyOver: GridContextType['setCurrentlyOver'],
     currentlyDragging: GridContextType['currentlyDragging'],
@@ -105,7 +85,8 @@ export const GridProvider = ({
             setCurrentlyOver,
             setCurrentlyDragging,
             columns,
-            rows
+            rows,
+            onChange
         }}>
             {children}
         </GridContext.Provider>

@@ -86,7 +86,7 @@ export default function Home() {
                 + Item
             </S.Button>
             <FixedAspectRatioContainer aspectRatio={16 / 9} width={1920}>
-                <Grid columns={8} rows={8} groups={items} onChange={(newItems) => setItems(newItems)}/>
+                <Grid columns={50} rows={8} groups={items} onChange={(newItems) => setItems(newItems)}/>
             </FixedAspectRatioContainer>
         </S.Home>
     )

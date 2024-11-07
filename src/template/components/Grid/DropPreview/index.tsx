@@ -44,7 +44,6 @@ export default function DropPreview({
     const transX = (startX / 100) * (parentContainerWidth / scale) + (startX / 6 * scale);
     const transY = (startY / 100) * (parentContainerHeight / scale) + (startY / 6 * scale);
 
-
     return (
         <S.DropPreview style={{
             width: `calc(${widthPercentage}% + ${12 * scale}px)`,
