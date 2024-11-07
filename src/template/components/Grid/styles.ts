@@ -4,18 +4,24 @@ export const GridWrapper = styled.div`
     width: 100%;
     height: 100%;
     gap: 12px;
-    position: relative;
     outline: 4px solid grey;
     padding: 24px;
+    background: lightgray;
+    position: relative;
 `;
 
-export const GridDotsContainer = styled.div`
-    display: grid;
+export const GridContainer = styled.div`
     width: 100%;
     height: 100%;
+    position: relative;
+`;
+
+export const GridDotContainer = styled.div`
+    display: grid;
     justify-content: space-between;
     align-content: space-between;
-    gap: 4px;
+    width: 100%;
+    height: 100%;
 `;
 
 export const GridDot = styled.div`

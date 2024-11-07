@@ -1,5 +1,6 @@
 import {useEffect, useRef, useState} from "react";
 import * as S from "./styles";
+import {AspectRatioProvider} from "@components/FixedAspectRatioContainer/context";
 
 type ContainerProps = {
     children: React.ReactNode;
@@ -63,7 +64,9 @@ export default function FixedAspectRatioContainer({children, aspectRatio = 16 / 
                         left: `${contentPosition.x}px`,
                     }}
                 >
-                    {children}
+                    <AspectRatioProvider scale={scale} contentPosition={contentPosition}>
+                        {children}
+                    </AspectRatioProvider>
                 </S.ContentContainer>
             </S.VerticalContainer>
         </S.HorizontalContainer>
