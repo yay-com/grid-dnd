@@ -19,6 +19,7 @@ export const Home = styled.div`
     justify-content: center;
     align-items: center;
     gap: 40px;
+    padding: 20px;
 `;
 
 export const Example = styled.div`
