@@ -25,8 +25,14 @@ export const Home = styled.div`
 export const Example = styled.div`
     width: 100%;
     height: 100%;
-    background: green;
+    background: #4e664e;
     border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    color: white;
+    font-weight: 600;
 `;
 
 export const Toolbar = styled.div`

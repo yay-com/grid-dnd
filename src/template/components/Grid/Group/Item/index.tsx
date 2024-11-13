@@ -4,8 +4,7 @@ import {GridGroupItem} from "@components/Grid/context";
 import * as S from "./styles";
 import {memo} from "react";
 
-const Item = ({component, index}: GridGroupItem) =>  {
-    console.log('item')
+const Item = ({component, index}: GridGroupItem) => {
     return (
         <S.Item>
             {component}
