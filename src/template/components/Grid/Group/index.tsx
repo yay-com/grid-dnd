@@ -2,9 +2,9 @@ import {GridContextType, GridGroup, useGridContext} from "@components/Grid/conte
 import * as S from "./styles";
 import {useEffect, useRef, useState} from "react";
 import useClosestAvailableGridSpace from "@hooks/useClosestAvailableGridSpace";
-import Item from "@components/Grid/Group/Item";
 import {useAspectRatioContext} from "@components/FixedAspectRatioContainer/context";
 import useSpaceInfo from "@hooks/useSpaceInfo";
+import Items from "@components/Grid/Group/Items";
 
 
 type GroupProps = {
@@ -31,7 +31,6 @@ const Group = ({
         setCurrentlyDragging,
         setCurrentlyOver,
         onChange,
-        groups,
     } = useGridContext();
     const {scaleRef} = useAspectRatioContext();
     const closestAvailableGridSpace = useClosestAvailableGridSpace();
@@ -51,8 +50,6 @@ const Group = ({
 
     const mouseDownTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
     const groupRef = useRef<HTMLDivElement>(null);
-
-    const draggedItems = groups.find(g => g.index === currentlyDragging?.group)?.items;
 
     const isDragging = currentlyDragging?.group === index;
     const isBeingDraggedOver = currentlyOver?.group === index;
@@ -244,14 +241,7 @@ const Group = ({
             $draggedOver={isBeingDraggedOver}
             $isGrouped={items.length > 1}
         >
-            <div>
-                {[
-                    ...((isBeingDraggedOver && draggedItems?.length) ? [...draggedItems || []] : []),
-                    ...items
-                ].map((item) => (
-                    <Item {...item} groupIndex={index} key={item.index}/>
-                ))}
-            </div>
+            <Items items={items} index={index}/>
         </S.Group>
     );
 }
