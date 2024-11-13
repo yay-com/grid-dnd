@@ -23,7 +23,7 @@ export type GridContextType = {
         x: number,
         y: number,
         group?: GridGroup['index'],
-        item?: GridGroup['index']
+        item?: GridGroup['index'],
     } | null,
     currentlyDragging: {
         group?: GridGroup['index'],

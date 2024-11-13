@@ -8,7 +8,7 @@ export const Group = styled.div<{ $isDragging: boolean }>`
     background: transparent;
     box-shadow: none;
     cursor: grab;
-    border: 4px solid transparent;
+    outline: 4px solid transparent;
     border-radius: 12px;
     overflow: clip;
     transform-origin: 0 0;
@@ -21,12 +21,12 @@ export const Group = styled.div<{ $isDragging: boolean }>`
     }
 
     &:hover {
-        border-color: red;
+        outline-color: red;
     }
 
     ${({$isDragging}) => $isDragging && css`
         z-index: 1;
-        border-color: rgba(232, 59, 20, 0.8);
+        outline-color: rgba(232, 59, 20, 0.8);
         box-shadow: rgba(50, 50, 93, 0.25) 0 50px 100px -20px, rgba(0, 0, 0, 0.3) 0 30px 60px -30px;
     `}
 `;

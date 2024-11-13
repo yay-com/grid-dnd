@@ -25,171 +25,171 @@ export default function Home() {
                 index: Math.random() * 1000,
             }]
         },
-        {
-            index: Math.random() * 1000,
-            x: 0,
-            y: 2,
-            width: 2,
-            height: 2,
-            items: [{
-                component: <ExampleComponent/>,
-                index: Math.random() * 1000,
-            }]
-        },
-        {
-            index: Math.random() * 1000,
-            x: 0,
-            y: 4,
-            width: 2,
-            height: 2,
-            items: [{
-                component: <ExampleComponent/>,
-                index: Math.random() * 1000,
-            }]
-        },
-        {
-            index: Math.random() * 1000,
-            x: 0,
-            y: 6,
-            width: 2,
-            height: 2,
-            items: [{
-                component: <ExampleComponent/>,
-                index: Math.random() * 1000,
-            }]
-        },
-        {
-            index: Math.random() * 1000,
-            x: 2,
-            y: 0,
-            width: 2,
-            height: 2,
-            items: [{
-                component: <ExampleComponent/>,
-                index: Math.random() * 1000,
-            }]
-        },
-        {
-            index: Math.random() * 1000,
-            x: 2,
-            y: 2,
-            width: 2,
-            height: 2,
-            items: [{
-                component: <ExampleComponent/>,
-                index: Math.random() * 1000,
-            }]
-        },
-        {
-            index: Math.random() * 1000,
-            x: 2,
-            y: 4,
-            width: 2,
-            height: 2,
-            items: [{
-                component: <ExampleComponent/>,
-                index: Math.random() * 1000,
-            }]
-        },
-        {
-            index: Math.random() * 1000,
-            x: 2,
-            y: 6,
-            width: 2,
-            height: 2,
-            items: [{
-                component: <ExampleComponent/>,
-                index: Math.random() * 1000,
-            }]
-        },
-        {
-            index: Math.random() * 1000,
-            x: 4,
-            y: 0,
-            width: 2,
-            height: 2,
-            items: [{
-                component: <ExampleComponent/>,
-                index: Math.random() * 1000,
-            }]
-        },
-        {
-            index: Math.random() * 1000,
-            x: 4,
-            y: 2,
-            width: 2,
-            height: 2,
-            items: [{
-                component: <ExampleComponent/>,
-                index: Math.random() * 1000,
-            }]
-        },
-        {
-            index: Math.random() * 1000,
-            x: 4,
-            y: 4,
-            width: 2,
-            height: 2,
-            items: [{
-                component: <ExampleComponent/>,
-                index: Math.random() * 1000,
-            }]
-        },
-        {
-            index: Math.random() * 1000,
-            x: 4,
-            y: 6,
-            width: 2,
-            height: 2,
-            items: [{
-                component: <ExampleComponent/>,
-                index: Math.random() * 1000,
-            }]
-        },
-        {
-            index: Math.random() * 1000,
-            x: 6,
-            y: 0,
-            width: 2,
-            height: 2,
-            items: [{
-                component: <ExampleComponent/>,
-                index: Math.random() * 1000,
-            }]
-        },
-        {
-            index: Math.random() * 1000,
-            x: 6,
-            y: 2,
-            width: 2,
-            height: 2,
-            items: [{
-                component: <ExampleComponent/>,
-                index: Math.random() * 1000,
-            }]
-        },
-        {
-            index: Math.random() * 1000,
-            x: 6,
-            y: 4,
-            width: 2,
-            height: 2,
-            items: [{
-                component: <ExampleComponent/>,
-                index: Math.random() * 1000,
-            }]
-        },
-        {
-            index: Math.random() * 1000,
-            x: 6,
-            y: 6,
-            width: 2,
-            height: 2,
-            items: [{
-                component: <ExampleComponent/>,
-                index: Math.random() * 1000,
-            }]
-        },
+        // {
+        //     index: Math.random() * 1000,
+        //     x: 0,
+        //     y: 2,
+        //     width: 2,
+        //     height: 2,
+        //     items: [{
+        //         component: <ExampleComponent/>,
+        //         index: Math.random() * 1000,
+        //     }]
+        // },
+        // {
+        //     index: Math.random() * 1000,
+        //     x: 0,
+        //     y: 4,
+        //     width: 2,
+        //     height: 2,
+        //     items: [{
+        //         component: <ExampleComponent/>,
+        //         index: Math.random() * 1000,
+        //     }]
+        // },
+        // {
+        //     index: Math.random() * 1000,
+        //     x: 0,
+        //     y: 6,
+        //     width: 2,
+        //     height: 2,
+        //     items: [{
+        //         component: <ExampleComponent/>,
+        //         index: Math.random() * 1000,
+        //     }]
+        // },
+        // {
+        //     index: Math.random() * 1000,
+        //     x: 2,
+        //     y: 0,
+        //     width: 2,
+        //     height: 2,
+        //     items: [{
+        //         component: <ExampleComponent/>,
+        //         index: Math.random() * 1000,
+        //     }]
+        // },
+        // {
+        //     index: Math.random() * 1000,
+        //     x: 2,
+        //     y: 2,
+        //     width: 2,
+        //     height: 2,
+        //     items: [{
+        //         component: <ExampleComponent/>,
+        //         index: Math.random() * 1000,
+        //     }]
+        // },
+        // {
+        //     index: Math.random() * 1000,
+        //     x: 2,
+        //     y: 4,
+        //     width: 2,
+        //     height: 2,
+        //     items: [{
+        //         component: <ExampleComponent/>,
+        //         index: Math.random() * 1000,
+        //     }]
+        // },
+        // {
+        //     index: Math.random() * 1000,
+        //     x: 2,
+        //     y: 6,
+        //     width: 2,
+        //     height: 2,
+        //     items: [{
+        //         component: <ExampleComponent/>,
+        //         index: Math.random() * 1000,
+        //     }]
+        // },
+        // {
+        //     index: Math.random() * 1000,
+        //     x: 4,
+        //     y: 0,
+        //     width: 2,
+        //     height: 2,
+        //     items: [{
+        //         component: <ExampleComponent/>,
+        //         index: Math.random() * 1000,
+        //     }]
+        // },
+        // {
+        //     index: Math.random() * 1000,
+        //     x: 4,
+        //     y: 2,
+        //     width: 2,
+        //     height: 2,
+        //     items: [{
+        //         component: <ExampleComponent/>,
+        //         index: Math.random() * 1000,
+        //     }]
+        // },
+        // {
+        //     index: Math.random() * 1000,
+        //     x: 4,
+        //     y: 4,
+        //     width: 2,
+        //     height: 2,
+        //     items: [{
+        //         component: <ExampleComponent/>,
+        //         index: Math.random() * 1000,
+        //     }]
+        // },
+        // {
+        //     index: Math.random() * 1000,
+        //     x: 4,
+        //     y: 6,
+        //     width: 2,
+        //     height: 2,
+        //     items: [{
+        //         component: <ExampleComponent/>,
+        //         index: Math.random() * 1000,
+        //     }]
+        // },
+        // {
+        //     index: Math.random() * 1000,
+        //     x: 6,
+        //     y: 0,
+        //     width: 2,
+        //     height: 2,
+        //     items: [{
+        //         component: <ExampleComponent/>,
+        //         index: Math.random() * 1000,
+        //     }]
+        // },
+        // {
+        //     index: Math.random() * 1000,
+        //     x: 6,
+        //     y: 2,
+        //     width: 2,
+        //     height: 2,
+        //     items: [{
+        //         component: <ExampleComponent/>,
+        //         index: Math.random() * 1000,
+        //     }]
+        // },
+        // {
+        //     index: Math.random() * 1000,
+        //     x: 6,
+        //     y: 4,
+        //     width: 2,
+        //     height: 2,
+        //     items: [{
+        //         component: <ExampleComponent/>,
+        //         index: Math.random() * 1000,
+        //     }]
+        // },
+        // {
+        //     index: Math.random() * 1000,
+        //     x: 6,
+        //     y: 6,
+        //     width: 2,
+        //     height: 2,
+        //     items: [{
+        //         component: <ExampleComponent/>,
+        //         index: Math.random() * 1000,
+        //     }]
+        // },
     ]);
     const [columns, setColumns] = useState(8);
     const [rows, setRows] = useState(8);

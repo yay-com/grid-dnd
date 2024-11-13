@@ -2,11 +2,17 @@
 
 import {GridGroupItem} from "@components/Grid/context";
 import * as S from "./styles";
+import {memo} from "react";
 
-export default function Item({component, index}: GridGroupItem) {
+const Item = ({component, index}: GridGroupItem) =>  {
+    console.log('item')
     return (
         <S.Item>
-            {/*{component}*/}
+            {component}
         </S.Item>
     )
 }
+
+export default memo(Item, ((prevProps, nextProps) => {
+    return prevProps.component === nextProps.component && prevProps.index === nextProps.index
+}))

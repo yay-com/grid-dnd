@@ -1,6 +1,6 @@
 import {GridGroup, useGridContext} from "@components/Grid/context";
 import * as S from "./styles";
-import {memo, useEffect, useRef, useState} from "react";
+import {useEffect, useRef, useState} from "react";
 import useClosestAvailableGridSpace from "@hooks/useClosestAvailableGridSpace";
 import Item from "@components/Grid/Group/Item";
 import {useAspectRatioContext} from "@components/FixedAspectRatioContainer/context";
@@ -229,13 +229,4 @@ const Group = ({
     );
 }
 
-export default memo(Group, (prevProps, nextProps) => (
-    prevProps.index === nextProps.index &&
-    prevProps.items === nextProps.items &&
-    prevProps.x === nextProps.x &&
-    prevProps.y === nextProps.y &&
-    prevProps.width === nextProps.width &&
-    prevProps.height === nextProps.height &&
-    prevProps.dimensions.width === nextProps.dimensions.width &&
-    prevProps.dimensions.height === nextProps.dimensions.height
-));
+export default Group;
