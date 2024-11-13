@@ -13,17 +13,184 @@ const ExampleComponent = () => (
 )
 
 export default function Home() {
-    const [items, setItems] = useState<GridGroup[]>([({
-        index: Math.random() * 1000,
-        x: 0,
-        y: 0,
-        width: 2,
-        height: 2,
-        items: [{
-            component: <ExampleComponent/>,
+    const [items, setItems] = useState<GridGroup[]>([
+        {
             index: Math.random() * 1000,
-        }]
-    })]);
+            x: 0,
+            y: 0,
+            width: 2,
+            height: 2,
+            items: [{
+                component: <ExampleComponent/>,
+                index: Math.random() * 1000,
+            }]
+        },
+        {
+            index: Math.random() * 1000,
+            x: 0,
+            y: 2,
+            width: 2,
+            height: 2,
+            items: [{
+                component: <ExampleComponent/>,
+                index: Math.random() * 1000,
+            }]
+        },
+        {
+            index: Math.random() * 1000,
+            x: 0,
+            y: 4,
+            width: 2,
+            height: 2,
+            items: [{
+                component: <ExampleComponent/>,
+                index: Math.random() * 1000,
+            }]
+        },
+        {
+            index: Math.random() * 1000,
+            x: 0,
+            y: 6,
+            width: 2,
+            height: 2,
+            items: [{
+                component: <ExampleComponent/>,
+                index: Math.random() * 1000,
+            }]
+        },
+        {
+            index: Math.random() * 1000,
+            x: 2,
+            y: 0,
+            width: 2,
+            height: 2,
+            items: [{
+                component: <ExampleComponent/>,
+                index: Math.random() * 1000,
+            }]
+        },
+        {
+            index: Math.random() * 1000,
+            x: 2,
+            y: 2,
+            width: 2,
+            height: 2,
+            items: [{
+                component: <ExampleComponent/>,
+                index: Math.random() * 1000,
+            }]
+        },
+        {
+            index: Math.random() * 1000,
+            x: 2,
+            y: 4,
+            width: 2,
+            height: 2,
+            items: [{
+                component: <ExampleComponent/>,
+                index: Math.random() * 1000,
+            }]
+        },
+        {
+            index: Math.random() * 1000,
+            x: 2,
+            y: 6,
+            width: 2,
+            height: 2,
+            items: [{
+                component: <ExampleComponent/>,
+                index: Math.random() * 1000,
+            }]
+        },
+        {
+            index: Math.random() * 1000,
+            x: 4,
+            y: 0,
+            width: 2,
+            height: 2,
+            items: [{
+                component: <ExampleComponent/>,
+                index: Math.random() * 1000,
+            }]
+        },
+        {
+            index: Math.random() * 1000,
+            x: 4,
+            y: 2,
+            width: 2,
+            height: 2,
+            items: [{
+                component: <ExampleComponent/>,
+                index: Math.random() * 1000,
+            }]
+        },
+        {
+            index: Math.random() * 1000,
+            x: 4,
+            y: 4,
+            width: 2,
+            height: 2,
+            items: [{
+                component: <ExampleComponent/>,
+                index: Math.random() * 1000,
+            }]
+        },
+        {
+            index: Math.random() * 1000,
+            x: 4,
+            y: 6,
+            width: 2,
+            height: 2,
+            items: [{
+                component: <ExampleComponent/>,
+                index: Math.random() * 1000,
+            }]
+        },
+        {
+            index: Math.random() * 1000,
+            x: 6,
+            y: 0,
+            width: 2,
+            height: 2,
+            items: [{
+                component: <ExampleComponent/>,
+                index: Math.random() * 1000,
+            }]
+        },
+        {
+            index: Math.random() * 1000,
+            x: 6,
+            y: 2,
+            width: 2,
+            height: 2,
+            items: [{
+                component: <ExampleComponent/>,
+                index: Math.random() * 1000,
+            }]
+        },
+        {
+            index: Math.random() * 1000,
+            x: 6,
+            y: 4,
+            width: 2,
+            height: 2,
+            items: [{
+                component: <ExampleComponent/>,
+                index: Math.random() * 1000,
+            }]
+        },
+        {
+            index: Math.random() * 1000,
+            x: 6,
+            y: 6,
+            width: 2,
+            height: 2,
+            items: [{
+                component: <ExampleComponent/>,
+                index: Math.random() * 1000,
+            }]
+        },
+    ]);
     const [columns, setColumns] = useState(8);
     const [rows, setRows] = useState(8);
     const [aspectWidth, setAspectWidth] = useState(16);
@@ -123,7 +290,7 @@ export default function Home() {
                         value={width}
                         type="number"
                         onChange={(e) => setWidth(Number(e.target.value))}
-                        />
+                    />
                 </label>
                 <S.Button onClick={onAddItem}>
                     + Item

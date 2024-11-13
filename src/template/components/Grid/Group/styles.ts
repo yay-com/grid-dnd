@@ -5,22 +5,22 @@ export const Group = styled.div<{ $isDragging: boolean }>`
     height: 100%;
     display: flex;
     position: absolute;
-    top: 0;
-    left: 0;
     background: transparent;
     box-shadow: none;
     cursor: grab;
+    border: 4px solid transparent;
+    border-radius: 12px;
+    overflow: clip;
 
     > div {
         background: rgba(0, 128, 0, 0.4);
         width: 100%;
         height: 100%;
         position: relative;
-        border-radius: 12px;
     }
-    
+
     &:hover {
-        border-color: rgba(232, 59, 20, 0.3);
+        border-color: red;
     }
 
     ${({$isDragging}) => $isDragging && css`

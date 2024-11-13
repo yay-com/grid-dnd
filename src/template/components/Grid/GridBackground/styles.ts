@@ -8,20 +8,19 @@ export const GridDotContainer = styled.div`
     height: 100%;
     pointer-events: none;
     position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    top: 0;
+    left: 0;
 `;
 
 export const GridBoxContainer = styled(GridDotContainer)`
     padding: 12px;
-    gap: 10px;
+    gap: 12px;
     justify-content: center;
     align-items: center;
 `
 
 export const GridBox = styled.div`
-    background: #e7e1e1;
+    background: #f5efef;
     width: 100%;
     height: 100%;
     border-radius: 12px;

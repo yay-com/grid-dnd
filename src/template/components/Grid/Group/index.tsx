@@ -1,9 +1,9 @@
 import {GridGroup, useGridContext} from "@components/Grid/context";
 import * as S from "./styles";
-import {useEffect, useRef, useState} from "react";
-import {useAspectRatioContext} from "@components/FixedAspectRatioContainer/context";
+import {memo, useEffect, useRef, useState} from "react";
 import useClosestAvailableGridSpace from "@hooks/useClosestAvailableGridSpace";
 import Item from "@components/Grid/Group/Item";
+import {useAspectRatioContext} from "@components/FixedAspectRatioContainer/context";
 
 
 type GroupProps = {
@@ -13,15 +13,15 @@ type GroupProps = {
     }
 } & GridGroup;
 
-export default function Group({
-                                  index,
-                                  items,
-                                  x,
-                                  y,
-                                  width,
-                                  height,
-                                  dimensions
-                              }: GroupProps) {
+const Group = ({
+                   index,
+                   items,
+                   x,
+                   y,
+                   width,
+                   height,
+                   dimensions
+               }: GroupProps) => {
     const {
         columns,
         rows,
@@ -31,7 +31,7 @@ export default function Group({
         setCurrentlyOver,
         onChange,
     } = useGridContext();
-    const {scale, contentPosition} = useAspectRatioContext();
+    const {scaleRef} = useAspectRatioContext();
     const closestAvailableGridSpace = useClosestAvailableGridSpace();
 
     const currentlyOverRef = useRef(currentlyOver);
@@ -44,6 +44,7 @@ export default function Group({
     const [mouseIsDown, setMouseIsDown] = useState(false);
     const [hasTransition, setHasTransition] = useState(false);
     const [dragOffset, setDragOffset] = useState({x: 0, y: 0});
+    const [originalCoordinates, setOriginalCoordinates] = useState({x: 0, y: 0});
 
     const mouseDownTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -54,31 +55,21 @@ export default function Group({
     const parentContainerWidth = dimensions?.width ? dimensions?.width : 0;
     const parentContainerHeight = dimensions?.height ? dimensions?.height : 0;
 
+    const widthPerColumn = parentContainerWidth / columns;
+    const heightPerColumn = parentContainerHeight / rows;
+
     const widthPercentage = (width / columns) * 100;
     const heightPercentage = (height / rows) * 100;
 
-    const visibleStartX = ((startX / 100) * ((parentContainerWidth / scale) - 12) + 12);
-    const visibleStartY = ((startY / 100) * ((parentContainerHeight / scale) - 12)) + 12;
-
-    const onMouseMove = (e: MouseEvent) => {
-        if (!mouseIsDown) return;
-
-        setXPos(((e.clientX - contentPosition.x) / scale) - dragOffset.x);
-        setYPos(((e.clientY - contentPosition.y) / scale) - dragOffset.y);
-
-        setTimeout(() => setCurrentlyDragging({
-            group: index
-        }), 1);
-
-        window.removeEventListener('mousemove', onMouseMove);
-    }
+    const visibleStartX = startX / 100;
+    const visibleStartY = startY / 100;
 
     const onMouseDown = (e: MouseEvent) => {
         e.preventDefault();
         setMouseIsDown(true);
 
-        const offsetX = ((e.clientX - contentPosition.x) / scale) - visibleStartX;
-        const offsetY = ((e.clientY - contentPosition.y) / scale) - visibleStartY;
+        const offsetX = e.clientX - visibleStartX;
+        const offsetY = e.clientY - visibleStartY;
 
         setDragOffset({
             x: offsetX,
@@ -114,7 +105,6 @@ export default function Group({
             return `translate(${xPos}px, ${yPos}px)`;
         }
 
-        return `translate(${visibleStartX}px, ${visibleStartY}px)`;
     };
 
     const onDrop = () => {
@@ -144,32 +134,47 @@ export default function Group({
         currentlyOverRef.current = null;
     }
 
+    const onMouseMove = (e: MouseEvent) => {
+        if (!mouseIsDown) return;
+
+        setXPos(((e.clientX)) - dragOffset.x);
+        setYPos(((e.clientY)) - dragOffset.y);
+
+        setOriginalCoordinates({
+            x: e.clientX,
+            y: e.clientY
+        })
+
+        setTimeout(() => setCurrentlyDragging({
+            group: index
+        }), 1);
+
+        window.removeEventListener('mousemove', onMouseMove);
+    }
+
     const onDrag = (e: MouseEvent) => {
         if (!isDragging || !groupRef.current) return;
 
-        setXPos(((e.clientX - contentPosition.x) / scale) - dragOffset.x);
-        setYPos(((e.clientY - contentPosition.y) / scale) - dragOffset.y);
-
-        const groupRect = groupRef.current.getBoundingClientRect();
-
-        const groupCenterX = groupRect.left + groupRect.width / 4;
-        const groupCenterY = groupRect.top + groupRect.height / 5;
-        const groupCenterXAdjustedForContent = groupCenterX - contentPosition.x;
-        const groupCenterYAdjustedForContent = groupCenterY - contentPosition.y;
-        const closestX = Math.floor(groupCenterXAdjustedForContent / parentContainerWidth * columns);
-        const closestY = Math.floor(groupCenterYAdjustedForContent / parentContainerHeight * rows);
-
-        currentlyOverRef.current = {
-            ...currentlyOverRef.current,
-            x: closestX,
-            y: closestY
+        const differenceInCoordinates = {
+            x: e.clientX - originalCoordinates.x,
+            y: e.clientY - originalCoordinates.y
         }
 
-        setCurrentlyOver(prev => ({
-            ...prev,
-            x: closestX,
-            y: closestY
-        }))
+        setXPos(differenceInCoordinates.x / scaleRef.current);
+        setYPos(differenceInCoordinates.y / scaleRef.current);
+
+        const newX = x + Math.round(differenceInCoordinates.x / widthPerColumn);
+        const newY = y + Math.round(differenceInCoordinates.y / heightPerColumn);
+
+        const newCurrentlyOver = {
+            ...currentlyOverRef.current,
+            x: newX,
+            y: newY
+        }
+
+        currentlyOverRef.current = newCurrentlyOver;
+
+        setCurrentlyOver(newCurrentlyOver);
     };
 
     useEffect(() => {
@@ -198,18 +203,21 @@ export default function Group({
         return () => {
             window.removeEventListener('mousemove', onDrag);
         };
-    }, [isDragging, dragOffset, contentPosition, scale, mouseIsDown]);
+    }, [isDragging, dragOffset, mouseIsDown]);
 
     return (
         <S.Group
             ref={groupRef}
             onMouseDown={onMouseDown as unknown as undefined}
             style={{
+                width: `calc(${widthPercentage}% - 12px - ${width * 12 / columns}px)`,
+                left: `calc(${startX}% + 12px - ${x * 12 / columns}px)`,
+
+                height: `calc(${heightPercentage}% - 12px - ${height * 12 / rows}px)`,
+                top: `calc(${startY}% + 12px - ${y * 12 / rows}px)`,
+
                 transform: translateValue(),
-                width: ((dimensions.width / scale) - (columns + 1) * 12) * (widthPercentage / 100) + (12 * (width - 1)),
-                height: ((dimensions.height / scale) - (rows + 1) * 12) * (heightPercentage / 100) + (12 * (height - 1)),
-                position: 'absolute',
-                transition: hasTransition ? 'transform 0.15s ease-out, box-shadow 0.15s ease-out' : 'box-shadow 0.15s ease-out',
+                transition: hasTransition ? 'transform 0.15s ease-out, box-shadow 0.15s ease-out, top 0.15s ease-out, left 0.15s ease-out' : 'box-shadow 0.15s ease-out',
             }}
             $isDragging={isDragging}
         >
@@ -219,3 +227,14 @@ export default function Group({
         </S.Group>
     );
 }
+
+export default memo(Group, (prevProps, nextProps) => (
+    prevProps.index === nextProps.index &&
+    prevProps.items === nextProps.items &&
+    prevProps.x === nextProps.x &&
+    prevProps.y === nextProps.y &&
+    prevProps.width === nextProps.width &&
+    prevProps.height === nextProps.height &&
+    prevProps.dimensions.width === nextProps.dimensions.width &&
+    prevProps.dimensions.height === nextProps.dimensions.height
+));
