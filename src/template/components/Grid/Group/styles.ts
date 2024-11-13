@@ -11,7 +11,7 @@ export const Group = styled.div<{ $isDragging: boolean, $draggedOver: boolean, $
     border-radius: 12px;
     overflow: clip;
     transform-origin: 0 0;
-    background: rgba(0, 128, 0, 0.4);
+    background: rgb(189, 141, 236);
 
     ${({$isDragging}) => $isDragging && css`
         z-index: 1;
@@ -27,6 +27,7 @@ export const Group = styled.div<{ $isDragging: boolean, $draggedOver: boolean, $
         z-index: ${$isDragging ? 1 : 0};
         outline-color: ${$draggedOver ? 'limegreen' : $isDragging ? 'rgb(232, 59, 20)' : 'transparent'};
         box-shadow: ${$draggedOver ? 'rgba(50, 50, 93, 0.25) 0 50px 100px -20px, rgba(0, 0, 0, 0.3) 0 30px 60px -30px' : 'none'};
+        opacity: ${$isDragging ? 0.5 : 1};
 
         > div {
             width: 100%;
@@ -34,7 +35,6 @@ export const Group = styled.div<{ $isDragging: boolean, $draggedOver: boolean, $
             position: relative;
             transition: .15s ease-out;
             display: flex;
-            opacity: ${$isDragging ? 0.5 : 1};
             padding: ${$isGrouped || $draggedOver ? "12px" : "0"};
             gap: 12px;
         }

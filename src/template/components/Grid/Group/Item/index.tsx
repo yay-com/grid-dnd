@@ -1,10 +1,14 @@
 'use client'
 
-import {GridGroupItem} from "@components/Grid/context";
+import {GridGroup, GridGroupItem} from "@components/Grid/context";
 import * as S from "./styles";
 import {memo} from "react";
 
-const Item = ({component, index}: GridGroupItem) => {
+type ItemProps = {
+    groupIndex: GridGroup['index'],
+} & GridGroupItem;
+
+const Item = ({component, index, groupIndex}: ItemProps) => {
     return (
         <S.Item>
             {component}

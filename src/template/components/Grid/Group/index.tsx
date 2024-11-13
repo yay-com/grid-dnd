@@ -31,6 +31,7 @@ const Group = ({
         setCurrentlyDragging,
         setCurrentlyOver,
         onChange,
+        groups,
     } = useGridContext();
     const {scaleRef} = useAspectRatioContext();
     const closestAvailableGridSpace = useClosestAvailableGridSpace();
@@ -49,8 +50,9 @@ const Group = ({
     const [originalCoordinates, setOriginalCoordinates] = useState({x: 0, y: 0});
 
     const mouseDownTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
-
     const groupRef = useRef<HTMLDivElement>(null);
+
+    const draggedItems = groups.find(g => g.index === currentlyDragging?.group)?.items;
 
     const isDragging = currentlyDragging?.group === index;
     const isBeingDraggedOver = currentlyOver?.group === index;
@@ -66,6 +68,14 @@ const Group = ({
 
     const visibleStartX = startX / 100;
     const visibleStartY = startY / 100;
+
+    const translateValue = () => {
+        if (isDragging) {
+            return `translate(${xPos}px, ${yPos}px)`;
+        }
+        return "translate(0, 0)";
+
+    };
 
     const onMouseDown = (e: MouseEvent) => {
         e.preventDefault();
@@ -101,14 +111,6 @@ const Group = ({
             setXPos(startX);
             setYPos(startY);
         }
-    };
-
-    const translateValue = () => {
-        if (isDragging) {
-            return `translate(${xPos}px, ${yPos}px)`;
-        }
-        return "translate(0, 0)";
-
     };
 
     const onDrop = () => {
@@ -150,7 +152,8 @@ const Group = ({
         })
 
         setTimeout(() => setCurrentlyDragging({
-            group: index
+            group: index,
+            item: items.length === 1 ? items[0].index : undefined
         }), 1);
 
         window.removeEventListener('mousemove', onMouseMove);
@@ -242,8 +245,11 @@ const Group = ({
             $isGrouped={items.length > 1}
         >
             <div>
-                {items.map((item) => (
-                    <Item {...item} key={item.index}/>
+                {[
+                    ...((isBeingDraggedOver && draggedItems?.length) ? [...draggedItems || []] : []),
+                    ...items
+                ].map((item) => (
+                    <Item {...item} groupIndex={index} key={item.index}/>
                 ))}
             </div>
         </S.Group>

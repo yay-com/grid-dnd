@@ -24,6 +24,7 @@ export type GridContextType = {
         y: number,
         group?: GridGroup['index'],
         item?: GridGroup['index'],
+        itemIndex?: number
     } | null,
     currentlyDragging: {
         group?: GridGroup['index'],
