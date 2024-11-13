@@ -11,6 +11,7 @@ export const Group = styled.div<{ $isDragging: boolean }>`
     border: 4px solid transparent;
     border-radius: 12px;
     overflow: clip;
+    transform-origin: 0 0;
 
     > div {
         background: rgba(0, 128, 0, 0.4);

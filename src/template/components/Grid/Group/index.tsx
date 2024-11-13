@@ -104,6 +104,7 @@ const Group = ({
         if (isDragging) {
             return `translate(${xPos}px, ${yPos}px)`;
         }
+        return "translate(0, 0)";
 
     };
 
