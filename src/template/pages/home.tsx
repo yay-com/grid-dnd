@@ -13,8 +13,6 @@ const ExampleComponent = () => (
 )
 
 export default function Home() {
-    const columns = 8;
-    const rows = 8;
     const [items, setItems] = useState<GridGroup[]>([({
         index: Math.random() * 1000,
         x: 0,
@@ -26,6 +24,11 @@ export default function Home() {
             index: Math.random() * 1000,
         }]
     })]);
+    const [columns, setColumns] = useState(8);
+    const [rows, setRows] = useState(8);
+    const [aspectWidth, setAspectWidth] = useState(16);
+    const [aspectHeight, setAspectHeight] = useState(9);
+    const [width, setWidth] = useState(1920);
 
     const findAvailablePosition = ({
                                        width,
@@ -82,11 +85,52 @@ export default function Home() {
 
     return (
         <S.Home>
-            <S.Button onClick={onAddItem}>
-                + Item
-            </S.Button>
-            <FixedAspectRatioContainer aspectRatio={16 / 9} width={1920}>
-                <Grid columns={8} rows={8} groups={items} onChange={(newItems) => setItems(newItems)}/>
+            <S.Toolbar>
+                <label>
+                    <p>Columns</p>
+                    <input
+                        value={columns}
+                        type="number"
+                        onChange={(e) => setColumns(Number(e.target.value))}
+                    />
+                </label>
+                <label>
+                    <p>Rows</p>
+                    <input
+                        value={rows}
+                        type="number"
+                        onChange={(e) => setRows(Number(e.target.value))}
+                    />
+                </label>
+                <label>
+                    <p>AspectRatio</p>
+                    Width
+                    <input
+                        value={aspectWidth}
+                        type="number"
+                        onChange={(e) => setAspectWidth(Number(e.target.value))}
+                    />
+                    Height
+                    <input
+                        value={aspectHeight}
+                        type="number"
+                        onChange={(e) => setAspectHeight(Number(e.target.value))}
+                    />
+                </label>
+                <label>
+                    <p>Width</p>
+                    <input
+                        value={width}
+                        type="number"
+                        onChange={(e) => setWidth(Number(e.target.value))}
+                        />
+                </label>
+                <S.Button onClick={onAddItem}>
+                    + Item
+                </S.Button>
+            </S.Toolbar>
+            <FixedAspectRatioContainer aspectRatio={aspectWidth / aspectHeight} width={width}>
+                <Grid columns={columns} rows={rows} groups={items} onChange={(newItems) => setItems(newItems)}/>
             </FixedAspectRatioContainer>
         </S.Home>
     )

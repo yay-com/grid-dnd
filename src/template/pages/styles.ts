@@ -28,3 +28,10 @@ export const Example = styled.div`
     background: green;
     border-radius: 5px;
 `;
+
+export const Toolbar = styled.div`
+display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+`;

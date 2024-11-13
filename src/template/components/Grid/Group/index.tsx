@@ -4,8 +4,12 @@ import {useEffect, useRef, useState} from "react";
 import {useAspectRatioContext} from "@components/FixedAspectRatioContainer/context";
 import useClosestAvailableGridSpace from "@hooks/useClosestAvailableGridSpace";
 
+
 type GroupProps = {
-    containerRef: React.RefObject<HTMLDivElement>
+    dimensions: {
+        width: number,
+        height: number
+    }
 } & GridGroup;
 
 export default function Group({
@@ -15,7 +19,7 @@ export default function Group({
                                   y,
                                   width,
                                   height,
-                                  containerRef,
+                                  dimensions
                               }: GroupProps) {
     const {
         columns,
@@ -27,13 +31,12 @@ export default function Group({
         onChange,
     } = useGridContext();
     const {scale, contentPosition} = useAspectRatioContext();
-
     const closestAvailableGridSpace = useClosestAvailableGridSpace();
+
+    const currentlyOverRef = useRef(currentlyOver);
 
     const startX = (x / columns) * 100;
     const startY = (y / rows) * 100;
-
-    const currentlyOverRef = useRef(currentlyOver);
 
     const [xPos, setXPos] = useState(startX);
     const [yPos, setYPos] = useState(startY);
@@ -47,19 +50,14 @@ export default function Group({
 
     const isDragging = currentlyDragging?.group === index;
 
-    const parentContainer = containerRef?.current;
-    const parentBoundingRect = parentContainer?.getBoundingClientRect();
-    const parentContainerWidth = parentBoundingRect?.width ? parentBoundingRect?.width - 12 : 0;
-    const parentContainerHeight = parentBoundingRect?.height ? parentBoundingRect?.height - 12 : 0;
+    const parentContainerWidth = dimensions?.width ? dimensions?.width : 0;
+    const parentContainerHeight = dimensions?.height ? dimensions?.height : 0;
 
     const widthPercentage = (width / columns) * 100;
     const heightPercentage = (height / rows) * 100;
 
-    const visibleStartX = startX * 18.55;
-    const visibleStartY = startY * 10.2;
-
-    // start y is the % from the top of the container we're aiming for
-    // we want to convert this to pixels
+    const visibleStartX = ((startX / 100) * ((parentContainerWidth / scale) - 12) + 12);
+    const visibleStartY = ((startY / 100) * ((parentContainerHeight / scale) - 12)) + 12;
 
     const onMouseMove = (e: MouseEvent) => {
         if (!mouseIsDown) return;
@@ -109,6 +107,9 @@ export default function Group({
             setTimeout(() => setHasTransition(false), 200);
 
             onDrop();
+        } else {
+            setXPos(startX);
+            setYPos(startY);
         }
     };
 
@@ -147,6 +148,34 @@ export default function Group({
         currentlyOverRef.current = null;
     }
 
+    const onDrag = (e: MouseEvent) => {
+        if (!isDragging || !groupRef.current) return;
+
+        setXPos(((e.clientX - contentPosition.x) / scale) - 24 - dragOffset.x);
+        setYPos(((e.clientY - contentPosition.y) / scale) - 24 - dragOffset.y);
+
+        const groupRect = groupRef.current.getBoundingClientRect();
+
+        const groupCenterX = groupRect.left + groupRect.width / 4;
+        const groupCenterY = groupRect.top + groupRect.height / 5;
+        const groupCenterXAdjustedForContent = groupCenterX - contentPosition.x;
+        const groupCenterYAdjustedForContent = groupCenterY - contentPosition.y;
+        const closestX = Math.floor(groupCenterXAdjustedForContent / parentContainerWidth * columns);
+        const closestY = Math.floor(groupCenterYAdjustedForContent / parentContainerHeight * rows);
+
+        currentlyOverRef.current = {
+            ...currentlyOverRef.current,
+            x: closestX,
+            y: closestY
+        }
+
+        setCurrentlyOver(prev => ({
+            ...prev,
+            x: closestX,
+            y: closestY
+        }))
+    };
+
     useEffect(() => {
         if (mouseIsDown) {
             window.addEventListener('mouseup', onMouseUp);
@@ -162,34 +191,6 @@ export default function Group({
     }, [mouseIsDown]);
 
     useEffect(() => {
-        const onDrag = (e: MouseEvent) => {
-            if (!isDragging || !groupRef.current) return;
-
-            setXPos(((e.clientX - contentPosition.x) / scale) - 24 - dragOffset.x);
-            setYPos(((e.clientY - contentPosition.y) / scale) - 24 - dragOffset.y);
-
-            const groupRect = groupRef.current.getBoundingClientRect();
-
-            const groupCenterX = groupRect.left + groupRect.width / 4;
-            const groupCenterY = groupRect.top + groupRect.height / 5;
-            const groupCenterXAdjustedForContent = groupCenterX - contentPosition.x;
-            const groupCenterYAdjustedForContent = groupCenterY - contentPosition.y;
-            const closestX = Math.floor(groupCenterXAdjustedForContent / parentContainerWidth * columns);
-            const closestY = Math.floor(groupCenterYAdjustedForContent / parentContainerHeight * rows);
-
-            currentlyOverRef.current = {
-                ...currentlyOverRef.current,
-                x: closestX,
-                y: closestY
-            }
-
-            setCurrentlyOver(prev => ({
-                ...prev,
-                x: closestX,
-                y: closestY
-            }))
-        };
-
         if (isDragging) {
             window.addEventListener('mousemove', onDrag);
             document.body.style.pointerEvents = 'none';
@@ -209,8 +210,8 @@ export default function Group({
             onMouseDown={onMouseDown as unknown as undefined}
             style={{
                 transform: translateValue(),
-                width: `calc(${widthPercentage}% + ${12}px)`,
-                height: `calc(${heightPercentage}% + ${12}px)`,
+                width: `calc(${widthPercentage}% - 13px)`,
+                height: `calc(${heightPercentage}% - 13px)`,
                 position: 'absolute',
                 transition: hasTransition ? 'transform 0.15s ease-out, box-shadow 0.15s ease-out' : 'box-shadow 0.15s ease-out',
             }}

@@ -24,6 +24,7 @@ export const GridBox = styled.div`
     background: #e7e1e1;
     width: 100%;
     height: 100%;
+    border-radius: 12px;
 `;
 
 export const GridDot = styled.div`

@@ -32,8 +32,8 @@ export default function DropPreview({
 
     const parentContainer = containerRef?.current;
     const parentBoundingRect = parentContainer?.getBoundingClientRect();
-    const parentContainerWidth = parentBoundingRect?.width ? parentBoundingRect?.width - 12 : 0;
-    const parentContainerHeight = parentBoundingRect?.height ? parentBoundingRect?.height - 12 : 0;
+    const parentContainerWidth = parentBoundingRect?.width ? parentBoundingRect?.width : 0;
+    const parentContainerHeight = parentBoundingRect?.height ? parentBoundingRect?.height : 0;
 
     const widthPercentage = width / columns * 100;
     const heightPercentage = height / rows * 100;
@@ -41,13 +41,13 @@ export default function DropPreview({
     const startX = (x / columns) * 100;
     const startY = (y / rows) * 100;
 
-    const transX = (startX / 100) * (parentContainerWidth / scale) + (startX / 6 * scale);
-    const transY = (startY / 100) * (parentContainerHeight / scale) + (startY / 6 * scale);
+    const transX = ((startX / 100) * ((parentContainerWidth / scale) - 12) + 12);
+    const transY = ((startY / 100) * ((parentContainerHeight / scale) - 12)) + 12;
 
     return (
         <S.DropPreview style={{
-            width: `calc(${widthPercentage}% + ${12 * scale}px)`,
-            height: `calc(${heightPercentage}% + ${12 * scale}px)`,
+            width: `calc(${widthPercentage}% - 12px)`,
+            height: `calc(${heightPercentage}% - 12px)`,
             transform: `translate(${transX}px, ${transY}px)`
         }}/>
     )

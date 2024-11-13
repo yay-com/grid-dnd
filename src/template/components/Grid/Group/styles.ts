@@ -10,7 +10,6 @@ export const Group = styled.div<{ $isDragging: boolean }>`
     background: transparent;
     box-shadow: none;
     cursor: grab;
-    border: 12px solid transparent;
 
     > div {
         background: rgba(0, 128, 0, 0.4);

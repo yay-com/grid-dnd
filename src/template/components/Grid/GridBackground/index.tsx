@@ -20,17 +20,8 @@ const GridDots = () => {
 const GridBox = ({index}: {
     index: number;
 }) => {
-    const {columns, currentlyOver} = useGridContext();
-    const row = Math.floor(index / columns);
-    const column = index % columns;
-
-    const isOverBox = currentlyOver ? (currentlyOver.x === column) && (currentlyOver.y === row) : false;
-
     return (
         <S.GridBox
-            style={{
-                background: isOverBox ? "red" : "#e7e1e1",
-            }}
         />
     )
 }
