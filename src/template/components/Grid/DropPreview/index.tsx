@@ -46,8 +46,8 @@ export default function DropPreview({
 
     return (
         <S.DropPreview style={{
-            width: `calc(${widthPercentage}% - 12px)`,
-            height: `calc(${heightPercentage}% - 12px)`,
+            width: `calc(${widthPercentage}% - 13px)`,
+            height: `calc(${heightPercentage}% - 13px)`,
             transform: `translate(${transX}px, ${transY}px)`
         }}/>
     )
