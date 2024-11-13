@@ -62,8 +62,8 @@ export default function Group({
     const onMouseMove = (e: MouseEvent) => {
         if (!mouseIsDown) return;
 
-        setXPos(((e.clientX - contentPosition.x) / scale) - 24 - dragOffset.x);
-        setYPos(((e.clientY - contentPosition.y) / scale) - 24 - dragOffset.y);
+        setXPos(((e.clientX - contentPosition.x) / scale) - dragOffset.x);
+        setYPos(((e.clientY - contentPosition.y) / scale) - dragOffset.y);
 
         setTimeout(() => setCurrentlyDragging({
             group: index
@@ -75,22 +75,13 @@ export default function Group({
     const onMouseDown = (e: MouseEvent) => {
         setMouseIsDown(true);
 
-        setDragOffset({
-            x: ((e.clientX - contentPosition.x) / scale) - 24 - visibleStartX,
-            y: ((e.clientY - contentPosition.y) / scale) - 24 - visibleStartY,
-        })
+        const offsetX = ((e.clientX - contentPosition.x) / scale) - visibleStartX;
+        const offsetY = ((e.clientY - contentPosition.y) / scale) - visibleStartY;
 
-        // Enables dragging after holding down for 100ms
-        // mouseDownTimeout.current = setTimeout(() => {
-        //     setHasTransition(true);
-        //     setCurrentlyDragging({
-        //         group: index
-        //     });
-        //     setXPos((e.clientX / scale) + (contentPosition.x / scale) - dragOffset.x);
-        //
-        //
-        //     setYPos((e.clientY) - dragOffset.y + s(contentPosition.y * scale));
-        // }, 100);
+        setDragOffset({
+            x: offsetX,
+            y: offsetY,
+        });
     };
 
     const onMouseUp = () => {
@@ -107,6 +98,9 @@ export default function Group({
             setTimeout(() => setHasTransition(false), 200);
 
             onDrop();
+
+            window.removeEventListener('mouseup', onMouseUp);
+            window.removeEventListener('mousemove', onMouseMove);
         } else {
             setXPos(startX);
             setYPos(startY);
@@ -151,8 +145,8 @@ export default function Group({
     const onDrag = (e: MouseEvent) => {
         if (!isDragging || !groupRef.current) return;
 
-        setXPos(((e.clientX - contentPosition.x) / scale) - 24 - dragOffset.x);
-        setYPos(((e.clientY - contentPosition.y) / scale) - 24 - dragOffset.y);
+        setXPos(((e.clientX - contentPosition.x) / scale) - dragOffset.x);
+        setYPos(((e.clientY - contentPosition.y) / scale) - dragOffset.y);
 
         const groupRect = groupRef.current.getBoundingClientRect();
 
@@ -202,7 +196,7 @@ export default function Group({
         return () => {
             window.removeEventListener('mousemove', onDrag);
         };
-    }, [isDragging, dragOffset, contentPosition, scale]);
+    }, [isDragging, dragOffset, contentPosition, scale, mouseIsDown]);
 
     return (
         <S.Group
