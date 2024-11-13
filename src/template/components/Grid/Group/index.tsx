@@ -1,9 +1,10 @@
-import {GridGroup, useGridContext} from "@components/Grid/context";
+import {GridContextType, GridGroup, useGridContext} from "@components/Grid/context";
 import * as S from "./styles";
 import {useEffect, useRef, useState} from "react";
 import useClosestAvailableGridSpace from "@hooks/useClosestAvailableGridSpace";
 import Item from "@components/Grid/Group/Item";
 import {useAspectRatioContext} from "@components/FixedAspectRatioContainer/context";
+import useSpaceInfo from "@hooks/useSpaceInfo";
 
 
 type GroupProps = {
@@ -33,6 +34,7 @@ const Group = ({
     } = useGridContext();
     const {scaleRef} = useAspectRatioContext();
     const closestAvailableGridSpace = useClosestAvailableGridSpace();
+    const spaceInfo = useSpaceInfo();
 
     const currentlyOverRef = useRef(currentlyOver);
 
@@ -51,6 +53,7 @@ const Group = ({
     const groupRef = useRef<HTMLDivElement>(null);
 
     const isDragging = currentlyDragging?.group === index;
+    const isBeingDraggedOver = currentlyOver?.group === index;
 
     const parentContainerWidth = dimensions?.width ? dimensions?.width : 0;
     const parentContainerHeight = dimensions?.height ? dimensions?.height : 0;
@@ -167,10 +170,24 @@ const Group = ({
         const newX = x + Math.round(differenceInCoordinates.x / widthPerColumn);
         const newY = y + Math.round(differenceInCoordinates.y / heightPerColumn);
 
-        const newCurrentlyOver = {
-            ...currentlyOverRef.current,
+        let newCurrentlyOver: GridContextType['currentlyOver'] = {
             x: newX,
             y: newY
+        }
+
+        const spaceTakenBy = spaceInfo({
+            width,
+            height,
+            x: newX,
+            y: newY,
+            groupIndex: index
+        })
+
+        if (spaceTakenBy) {
+            newCurrentlyOver = {
+                ...newCurrentlyOver,
+                group: spaceTakenBy.index
+            }
         }
 
         currentlyOverRef.current = newCurrentlyOver;
@@ -218,13 +235,17 @@ const Group = ({
                 top: `calc(${startY}% + 12px - ${y * 12 / rows}px)`,
 
                 transform: translateValue(),
-                transition: hasTransition ? 'transform 0.15s ease-out, box-shadow 0.15s ease-out, top 0.15s ease-out, left 0.15s ease-out' : 'box-shadow 0.15s ease-out',
+                transition: hasTransition ? 'transform 0.15s ease-out, box-shadow 0.15s ease-out, top 0.15s ease-out, left 0.15s ease-out, outline-color .15s ease-out' : 'box-shadow 0.15s ease-out, outline-color .15s ease-out',
             }}
             $isDragging={isDragging}
+            $draggedOver={isBeingDraggedOver}
+            $isGrouped={items.length > 1}
         >
-            {items.map((item) => (
-                <Item {...item} key={item.index}/>
-            ))}
+            <div>
+                {items.map((item) => (
+                    <Item {...item} key={item.index}/>
+                ))}
+            </div>
         </S.Group>
     );
 }

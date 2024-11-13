@@ -23,6 +23,9 @@ export default function Home() {
             items: [{
                 component: <ExampleComponent/>,
                 index: Math.random() * 1000,
+            }, {
+                component: <ExampleComponent/>,
+                index: Math.random() * 1000,
             }]
         },
         // {

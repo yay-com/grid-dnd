@@ -16,10 +16,9 @@ export default function DropPreview({
 
     const closestAvailableGridSpace = useClosestAvailableGridSpace();
 
-
     const group = groups.find(({index}) => index === currentlyDragging?.group);
 
-    if (!currentlyOver || !currentlyDragging || !group) return null;
+    if (!currentlyOver || !currentlyDragging || !group || currentlyOver.group) return null;
 
     const closestSpace = closestAvailableGridSpace({
         width: group.width,
