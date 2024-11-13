@@ -3,6 +3,7 @@ import * as S from "./styles";
 import {useEffect, useRef, useState} from "react";
 import {useAspectRatioContext} from "@components/FixedAspectRatioContainer/context";
 import useClosestAvailableGridSpace from "@hooks/useClosestAvailableGridSpace";
+import Item from "@components/Grid/Group/Item";
 
 
 type GroupProps = {
@@ -73,6 +74,7 @@ export default function Group({
     }
 
     const onMouseDown = (e: MouseEvent) => {
+        e.preventDefault();
         setMouseIsDown(true);
 
         const offsetX = ((e.clientX - contentPosition.x) / scale) - visibleStartX;
@@ -211,12 +213,9 @@ export default function Group({
             }}
             $isDragging={isDragging}
         >
-            {/*{items.map((item) => (*/}
-            {/*    <Item {...item} key={item.index}/>*/}
-            {/*))}*/}
-            <div>
-
-            </div>
+            {items.map((item) => (
+                <Item {...item} key={item.index}/>
+            ))}
         </S.Group>
     );
 }
