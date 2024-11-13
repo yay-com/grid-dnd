@@ -200,14 +200,16 @@ export default function Group({
         };
     }, [isDragging, dragOffset, contentPosition, scale, mouseIsDown]);
 
+
     return (
         <S.Group
             ref={groupRef}
             onMouseDown={onMouseDown as unknown as undefined}
             style={{
                 transform: translateValue(),
-                width: `calc(${widthPercentage}% - 13px)`,
-                height: `calc(${heightPercentage}% - 13px)`,
+                // width: `calc(${widthPercentage}% - ${0}px)`,
+                width: ((dimensions.width / scale) - (columns + 1) * 12) * (widthPercentage / 100) + (12 * (width - 1)),
+                height: ((dimensions.height / scale) - (rows + 1) * 12) * (heightPercentage / 100) + (12 * (height - 1)),
                 position: 'absolute',
                 transition: hasTransition ? 'transform 0.15s ease-out, box-shadow 0.15s ease-out' : 'box-shadow 0.15s ease-out',
             }}

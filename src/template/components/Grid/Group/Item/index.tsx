@@ -6,7 +6,7 @@ import * as S from "./styles";
 export default function Item({component, index}: GridGroupItem) {
     return (
         <S.Item>
-            {component}
+            {/*{component}*/}
         </S.Item>
     )
 }

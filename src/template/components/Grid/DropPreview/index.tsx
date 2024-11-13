@@ -4,9 +4,12 @@ import {useAspectRatioContext} from "@components/FixedAspectRatioContainer/conte
 import useClosestAvailableGridSpace from "@hooks/useClosestAvailableGridSpace";
 
 export default function DropPreview({
-                                        containerRef
+                                        dimensions
                                     }: {
-    containerRef: React.RefObject<HTMLDivElement>
+    dimensions: {
+        width: number,
+        height: number
+    }
 }) {
     const {scale} = useAspectRatioContext();
     const {currentlyOver, currentlyDragging, groups, columns, rows} = useGridContext();
@@ -30,24 +33,19 @@ export default function DropPreview({
 
     const {width, height, x, y} = closestSpace;
 
-    const parentContainer = containerRef?.current;
-    const parentBoundingRect = parentContainer?.getBoundingClientRect();
-    const parentContainerWidth = parentBoundingRect?.width ? parentBoundingRect?.width : 0;
-    const parentContainerHeight = parentBoundingRect?.height ? parentBoundingRect?.height : 0;
-
     const widthPercentage = width / columns * 100;
     const heightPercentage = height / rows * 100;
 
     const startX = (x / columns) * 100;
     const startY = (y / rows) * 100;
 
-    const transX = ((startX / 100) * ((parentContainerWidth / scale) - 12) + 12);
-    const transY = ((startY / 100) * ((parentContainerHeight / scale) - 12)) + 12;
+    const transX = ((startX / 100) * ((dimensions.width / scale) - 12) + 12);
+    const transY = ((startY / 100) * ((dimensions.height / scale) - 12)) + 12;
 
     return (
         <S.DropPreview style={{
-            width: `calc(${widthPercentage}% - 13px)`,
-            height: `calc(${heightPercentage}% - 13px)`,
+            width: ((dimensions.width / scale) - (columns + 1) * 12) * (widthPercentage / 100) + (12 * (width - 1)),
+            height: ((dimensions.height / scale) - (rows + 1) * 12) * (heightPercentage / 100) + (12 * (height - 1)),
             transform: `translate(${transX}px, ${transY}px)`
         }}/>
     )

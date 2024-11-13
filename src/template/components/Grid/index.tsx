@@ -41,7 +41,7 @@ export default function Grid({columns, rows, groups, onChange}: GridProps) {
             <S.GridWrapper>
                 <S.GridContainer ref={containerRef}>
                     <GridBackground/>
-                    <DropPreview containerRef={containerRef}/>
+                    <DropPreview dimensions={dimensions}/>
                     {groups.map((group) => (
                         <Group {...group} dimensions={dimensions} key={group.index}/>
                     ))}
