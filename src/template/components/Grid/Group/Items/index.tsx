@@ -1,7 +1,7 @@
-import Item, {ItemProps} from "@components/Grid/Group/Item";
 import {AnimatePresence} from "framer-motion";
 import {GridGroup, GridGroupItem, useGridContext} from "@components/Grid/context";
 import * as S from "./styles";
+import Item from "@components/Grid/Group/Items/Item";
 import {memo} from "react";
 
 type ItemsProps = {
@@ -12,21 +12,7 @@ type ItemsProps = {
 
 const Items = ({items, index, isBeingDraggedOver}: ItemsProps) => {
     const {groups, currentlyDragging, currentlyOver, setCurrentlyOver} = useGridContext();
-    const draggedItems = groups.find(g => g.index === currentlyDragging?.group)?.items;
-
-    const gridItems = (): ItemProps[] => {
-        const itemIndex = currentlyOver?.itemIndex;
-        const itemsCopy = [...items];
-
-        if (isBeingDraggedOver && draggedItems?.length && itemIndex !== undefined) {
-            itemsCopy.splice(itemIndex, 0, ...draggedItems.map(i => ({
-                ...i,
-                newItem: true
-            } as ItemProps)));
-        }
-
-        return itemsCopy as ItemProps[];
-    }
+    const draggedItems = groups.find(g => g.index === currentlyDragging?.group)?.items || [];
 
     const onMouseOver = (e: React.MouseEvent<HTMLDivElement>) => {
         if (!isBeingDraggedOver || !draggedItems) return;
@@ -37,7 +23,7 @@ const Items = ({items, index, isBeingDraggedOver}: ItemsProps) => {
 
         const x = e.clientX - rect.left;
 
-        const itemIndex = Math.floor(x / (rect.width / totalItemsLength));
+        const itemIndex = Math.min(Math.floor(x / (rect.width / totalItemsLength)), items.length)
 
         if (itemIndex !== currentlyOver?.itemIndex) {
             // eslint-disable-next-line @typescript-eslint/ban-ts-comment
@@ -49,14 +35,35 @@ const Items = ({items, index, isBeingDraggedOver}: ItemsProps) => {
         }
     }
 
+    const getItemKey = (ind: number) => {
+        if (!draggedItems.length || !isBeingDraggedOver || (currentlyOver?.itemIndex === undefined)) return ind;
+        if (ind < currentlyOver?.itemIndex) {
+            return ind;
+        }
+        return ind + draggedItems.length;
+    }
+
+    const getCurrentlyOverItemKey = (ind: number) => {
+        if (!draggedItems.length || !isBeingDraggedOver || (currentlyOver?.itemIndex === undefined)) return ind;
+        return ind + currentlyOver?.itemIndex;
+    }
+
     return (
         <S.Items $isGrouped={items.length > 1} $draggedOver={isBeingDraggedOver} onMouseMove={onMouseOver}>
-            <AnimatePresence>
-                {gridItems().map((item, i) => (
-                    <Item {...item} groupIndex={index} key={item.index}
-                          items={gridItems().length} itemIndex={i}/>
-                ))}
-            </AnimatePresence>
+            <S.ItemsWrapper>
+                <AnimatePresence>
+                    {items.map((item, i) => (
+                        <Item {...item} key={item.index} groupIndex={index}
+                              items={isBeingDraggedOver ? (items.length + draggedItems.length) : items.length}
+                              itemIndex={getItemKey(i)}/>
+                    ))}
+                    {isBeingDraggedOver && draggedItems.map((item, i) => (
+                        <Item {...item} key={item.index} groupIndex={index}
+                              items={items.length + draggedItems.length} itemIndex={getCurrentlyOverItemKey(i)}
+                              newItem/>
+                    ))}
+                </AnimatePresence>
+            </S.ItemsWrapper>
         </S.Items>
     )
 }

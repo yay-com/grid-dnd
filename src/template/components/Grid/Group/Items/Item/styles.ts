@@ -6,7 +6,6 @@ export const Item = styled.div<{$newItem?: boolean}>`
     overflow: clip;
     position: absolute;
     top: 0;
-    transform-origin: center;
 
     ${({$newItem}) => $newItem && css`
         outline: 4px solid #73ff00;

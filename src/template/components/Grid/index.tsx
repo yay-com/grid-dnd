@@ -1,6 +1,6 @@
 import * as S from "./styles";
 import {useEffect, useRef, useState} from "react";
-import {GridContextType, GridGroup, GridProvider} from "@components/Grid/context";
+import GridProvider, {GridContextType, GridGroup} from "@components/Grid/context";
 import Group from "@components/Grid/Group";
 import GridBackground from "@components/Grid/GridBackground";
 import DropPreview from "@components/Grid/DropPreview";
@@ -32,8 +32,6 @@ export default function Grid({columns, rows, groups, onChange}: GridProps) {
     useEffect(() => {
         updateDimensions();
     }, [scale, contentPosition])
-
-    console.log('re')
 
     return (
         <GridProvider currentlyOver={currentlyOver} currentlyDragging={currentlyDragging} groups={groups}

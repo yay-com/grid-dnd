@@ -226,7 +226,9 @@ const Group = ({
         };
     }, [isDragging, dragOffset, mouseIsDown]);
 
-    console.log('group')
+    // if (!currentlyDragging) {
+    //     console.log('unintended group re render')
+    // }
 
     return (
         <S.Group
@@ -252,5 +254,15 @@ const Group = ({
 }
 
 export default memo(Group, (prevProps, nextProps) => {
-    return prevProps.index === nextProps.index;
+    const dimensionsMatch = prevProps.dimensions.width === nextProps.dimensions.width && prevProps.dimensions.height === nextProps.dimensions.height;
+    const itemsMatch = prevProps.items.length === nextProps.items.length && prevProps.items.every((item, index) => {
+        return item.index === nextProps.items[index].index;
+    }, prevProps.items);
+    const xMatch = prevProps.x === nextProps.x;
+    const yMatch = prevProps.y === nextProps.y;
+    const widthMatch = prevProps.width === nextProps.width;
+    const heightMatch = prevProps.height === nextProps.height;
+    const indexMatch = prevProps.index === nextProps.index;
+
+    return dimensionsMatch && itemsMatch && xMatch && yMatch && widthMatch && heightMatch && indexMatch;
 });

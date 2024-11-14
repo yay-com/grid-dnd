@@ -1,4 +1,4 @@
-import {createContext, Dispatch, ReactNode, SetStateAction, useContext} from "react";
+import {createContext, Dispatch, memo, ReactNode, SetStateAction, useContext} from "react";
 
 export type GridGroupItem = {
     index: GridGroup['index'],
@@ -57,17 +57,17 @@ export const useGridContext = () => {
     return context;
 }
 
-export const GridProvider = ({
-                                 children,
-                                 groups,
-                                 onChange,
-                                 currentlyOver,
-                                 currentlyDragging,
-                                 columns,
-                                 rows,
-                                 setCurrentlyOver,
-                                 setCurrentlyDragging
-                             }: {
+const GridProvider = ({
+                          children,
+                          groups,
+                          onChange,
+                          currentlyOver,
+                          currentlyDragging,
+                          columns,
+                          rows,
+                          setCurrentlyOver,
+                          setCurrentlyDragging
+                      }: {
     children: React.ReactNode,
     onChange: GridContextType['onChange'],
     groups: GridContextType['groups'],
@@ -93,3 +93,16 @@ export const GridProvider = ({
         </GridContext.Provider>
     )
 }
+
+export default memo(GridProvider, (prevProps, nextProps) => {
+    const groupsMatch = prevProps.groups.length === nextProps.groups.length && prevProps.groups.every((group, index) => {
+        return group.index === nextProps.groups[index].index && group.items.length === nextProps.groups[index].items.length && group.items.every((item, itemIndex) => {
+            return item.index === nextProps.groups[index].items[itemIndex].index;
+        });
+    }, prevProps.groups);
+    const currentlyOverMatch = prevProps.currentlyOver?.x === nextProps.currentlyOver?.x && prevProps.currentlyOver?.y === nextProps.currentlyOver?.y && prevProps.currentlyOver?.group === nextProps.currentlyOver?.group && prevProps.currentlyOver?.item === nextProps.currentlyOver?.item && prevProps.currentlyOver?.itemIndex === nextProps.currentlyOver?.itemIndex;
+    const currentlyDraggingMatch = prevProps.currentlyDragging?.group === nextProps.currentlyDragging?.group && prevProps.currentlyDragging?.item === nextProps.currentlyDragging?.item;
+    const columnsMatch = prevProps.columns === nextProps.columns;
+    const rowsMatch = prevProps.rows === nextProps.rows;
+    return groupsMatch && currentlyOverMatch && currentlyDraggingMatch && columnsMatch && rowsMatch;
+});

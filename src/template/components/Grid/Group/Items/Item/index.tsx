@@ -3,6 +3,7 @@
 import {GridGroup, GridGroupItem} from "@components/Grid/context";
 import * as S from "./styles";
 import {motion} from "framer-motion";
+import {memo} from "react";
 
 export type ItemProps = {
     groupIndex: GridGroup['index'],
@@ -12,21 +13,23 @@ export type ItemProps = {
 } & GridGroupItem;
 
 const Item = ({component, index, groupIndex, newItem, items, itemIndex}: ItemProps) => {
+    const left = (itemIndex / items) * 100;
     const initial = {
-        opacity: 0,
-        scale: 0,
         maxWidth: 0,
+        left: `${left}%`,
     };
     const animate = {
-        opacity: 1,
-        scale: 1,
         maxWidth: `${100 / items}%`,
-        left: `${(itemIndex / items) * 100}%`
+        left: `${left}%`
     };
     const exit = {
-        opacity: 0,
         maxWidth: 0,
     };
+
+    if (newItem) {
+        console.log(left)
+    }
+
     return (
         <S.Item
             as={motion.div}
@@ -34,7 +37,7 @@ const Item = ({component, index, groupIndex, newItem, items, itemIndex}: ItemPro
             animate={animate}
             exit={exit}
             transition={{
-                duration: .2,
+                duration: 1,
                 ease: 'easeOut'
             }}
             $newItem={newItem}
@@ -48,4 +51,6 @@ const Item = ({component, index, groupIndex, newItem, items, itemIndex}: ItemPro
 //     return prevProps.component === nextProps.component && prevProps.index === nextProps.index
 // }))
 
-export default Item;
+export default memo(Item, ((prevProps, nextProps) => {
+    return prevProps.component === nextProps.component && prevProps.index === nextProps.index && prevProps.newItem === nextProps.newItem && prevProps.items === nextProps.items && prevProps.itemIndex === nextProps.itemIndex
+}));
