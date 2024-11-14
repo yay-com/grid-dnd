@@ -1,5 +1,6 @@
 import {useGridContext} from "@components/Grid/context";
 import * as S from "./styles";
+import {memo} from "react";
 
 const GridDots = () => {
     const {columns, rows} = useGridContext();
@@ -43,11 +44,20 @@ const GridBoxes = () => {
     )
 }
 
-export default function GridBackground() {
+const GridBackground = () => {
     return (
         <>
-            <GridBoxes/>
             <GridDots/>
+            <GridBoxes/>
         </>
     )
 }
+
+type GridBackgroundProps = {
+    columns: number;
+    rows: number;
+}
+
+export default memo(GridBackground, (prevProps: GridBackgroundProps, nextProps: GridBackgroundProps) => {
+    return prevProps.columns === nextProps.columns && prevProps.rows === nextProps.rows;
+});

@@ -33,6 +33,7 @@ export default function Grid({columns, rows, groups, onChange}: GridProps) {
         updateDimensions();
     }, [scale, contentPosition])
 
+    console.log('re')
 
     return (
         <GridProvider currentlyOver={currentlyOver} currentlyDragging={currentlyDragging} groups={groups}
@@ -40,7 +41,7 @@ export default function Grid({columns, rows, groups, onChange}: GridProps) {
                       setCurrentlyOver={setCurrentlyOver} onChange={onChange}>
             <S.GridWrapper>
                 <S.GridContainer ref={containerRef}>
-                    <GridBackground/>
+                    <GridBackground columns={columns} rows={rows}/>
                     <DropPreview dimensions={dimensions}/>
                     {groups.map((group) => (
                         <Group {...group} dimensions={dimensions} key={group.index}/>

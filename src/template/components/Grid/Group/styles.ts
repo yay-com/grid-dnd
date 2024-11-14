@@ -1,4 +1,5 @@
 import {css, styled} from "styled-components";
+import {Items} from "@components/Grid/Group/Items/styles";
 
 export const Group = styled.div<{ $isDragging: boolean, $draggedOver: boolean, $isGrouped: boolean }>`
     width: 100%;
@@ -18,26 +19,17 @@ export const Group = styled.div<{ $isDragging: boolean, $draggedOver: boolean, $
         outline-color: rgba(232, 59, 20, 0.8);
         box-shadow: rgba(50, 50, 93, 0.25) 0 50px 100px -20px, rgba(0, 0, 0, 0.3) 0 30px 60px -30px;
 
-        > div {
+        > ${Items} {
             opacity: .5;
         }
     `}
 
-    ${({$draggedOver, $isGrouped, $isDragging}) => css`
+    ${({$draggedOver, $isDragging}) => css`
         z-index: ${$isDragging ? 1 : 0};
         outline-color: ${$draggedOver ? 'limegreen' : $isDragging ? 'rgb(232, 59, 20)' : 'transparent'};
         box-shadow: ${$draggedOver ? 'rgba(50, 50, 93, 0.25) 0 50px 100px -20px, rgba(0, 0, 0, 0.3) 0 30px 60px -30px' : 'none'};
         opacity: ${$isDragging ? 0.5 : 1};
-
-        > div {
-            width: 100%;
-            height: 100%;
-            position: relative;
-            transition: .15s ease-out;
-            display: flex;
-            padding: ${$isGrouped || $draggedOver ? "12px" : "0"};
-            gap: 12px;
-        }
+        pointer-events: ${$isDragging ? 'none' : 'auto'};
 
         &:hover {
             outline-color: red;

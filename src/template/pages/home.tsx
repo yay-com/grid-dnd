@@ -28,28 +28,28 @@ export default function Home() {
                 index: Math.random() * 1000,
             }]
         },
-        // {
-        //     index: Math.random() * 1000,
-        //     x: 0,
-        //     y: 2,
-        //     width: 2,
-        //     height: 2,
-        //     items: [{
-        //         component: <ExampleComponent/>,
-        //         index: Math.random() * 1000,
-        //     }]
-        // },
-        // {
-        //     index: Math.random() * 1000,
-        //     x: 0,
-        //     y: 4,
-        //     width: 2,
-        //     height: 2,
-        //     items: [{
-        //         component: <ExampleComponent/>,
-        //         index: Math.random() * 1000,
-        //     }]
-        // },
+        {
+            index: Math.random() * 1000,
+            x: 0,
+            y: 2,
+            width: 2,
+            height: 2,
+            items: [{
+                component: <ExampleComponent/>,
+                index: Math.random() * 1000,
+            }]
+        },
+        {
+            index: Math.random() * 1000,
+            x: 2,
+            y: 2,
+            width: 2,
+            height: 2,
+            items: [{
+                component: <ExampleComponent/>,
+                index: Math.random() * 1000,
+            }]
+        },
         // {
         //     index: Math.random() * 1000,
         //     x: 0,

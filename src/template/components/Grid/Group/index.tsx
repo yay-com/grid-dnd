@@ -1,6 +1,6 @@
 import {GridContextType, GridGroup, useGridContext} from "@components/Grid/context";
 import * as S from "./styles";
-import {useEffect, useRef, useState} from "react";
+import {memo, useEffect, useRef, useState} from "react";
 import useClosestAvailableGridSpace from "@hooks/useClosestAvailableGridSpace";
 import {useAspectRatioContext} from "@components/FixedAspectRatioContainer/context";
 import useSpaceInfo from "@hooks/useSpaceInfo";
@@ -57,8 +57,8 @@ const Group = ({
     const parentContainerWidth = dimensions?.width ? dimensions?.width : 0;
     const parentContainerHeight = dimensions?.height ? dimensions?.height : 0;
 
-    const widthPerColumn = parentContainerWidth / columns;
-    const heightPerColumn = parentContainerHeight / rows;
+    const widthPerColumn = ((parentContainerWidth - 24 * scaleRef.current) - ((columns - 1) * 12 * scaleRef.current)) / columns;
+    const heightPerColumn = ((parentContainerHeight - 24 * scaleRef.current) - ((rows - 1) * 12 * scaleRef.current)) / rows;
 
     const widthPercentage = (width / columns) * 100;
     const heightPercentage = (height / rows) * 100;
@@ -181,13 +181,16 @@ const Group = ({
             x: newX,
             y: newY,
             groupIndex: index
-        })
+        });
 
-        if (spaceTakenBy) {
+
+        if (spaceTakenBy && (currentlyOverRef?.current?.group !== spaceTakenBy.index)) {
             newCurrentlyOver = {
                 ...newCurrentlyOver,
-                group: spaceTakenBy.index
+                group: spaceTakenBy.index,
             }
+        } else if ((newCurrentlyOver.x === currentlyOverRef.current?.x) && (newCurrentlyOver.y === currentlyOverRef.current?.y)) {
+            return;
         }
 
         currentlyOverRef.current = newCurrentlyOver;
@@ -223,6 +226,8 @@ const Group = ({
         };
     }, [isDragging, dragOffset, mouseIsDown]);
 
+    console.log('group')
+
     return (
         <S.Group
             ref={groupRef}
@@ -241,9 +246,11 @@ const Group = ({
             $draggedOver={isBeingDraggedOver}
             $isGrouped={items.length > 1}
         >
-            <Items items={items} index={index}/>
+            <Items items={items} index={index} isBeingDraggedOver={isBeingDraggedOver}/>
         </S.Group>
     );
 }
 
-export default Group;
+export default memo(Group, (prevProps, nextProps) => {
+    return prevProps.index === nextProps.index;
+});
