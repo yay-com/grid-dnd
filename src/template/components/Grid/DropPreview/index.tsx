@@ -29,9 +29,12 @@ export default function DropPreview({
         groupIndex: group.index
     }) : false;
 
-    if (!closestSpace) return;
-
-    const {width, height, x, y} = closestSpace;
+    const {width, height, x, y} = closestSpace || {
+        width: 0,
+        height: 0,
+        x: 0,
+        y: 0
+    };
 
     const widthPercentage = width / columns * 100;
     const heightPercentage = height / rows * 100;
@@ -42,22 +45,37 @@ export default function DropPreview({
     const transX = ((startX / 100) * ((dimensions.width / scale) - 12) + 12);
     const transY = ((startY / 100) * ((dimensions.height / scale) - 12)) + 12;
 
+    const initial = {
+        opacity: 0,
+        transform: `translate(${transX}px, ${transY}px) scale(0)`,
+    }
+    const animate = {
+        opacity: 1,
+        scale: 1,
+        transform: `translate(${transX}px, ${transY}px) scale(1)`,
+    }
+    const exit = {
+        opacity: 0,
+        scale: 0
+    }
+
     return (
         <AnimatePresence>
-            <S.DropPreview
-                as={motion.div}
-                initial={{opacity: 0}}
-                animate={{opacity: 1}}
-                exit={{opacity: 0}}
-                transition={{
-                    duration: .15,
-                    ease: 'easeOut'
-                }}
-                style={{
-                    width: ((dimensions.width / scale) - (columns + 1) * 12) * (widthPercentage / 100) + (12 * (width - 1)),
-                    height: ((dimensions.height / scale) - (rows + 1) * 12) * (heightPercentage / 100) + (12 * (height - 1)),
-                    transform: `translate(${transX}px, ${transY}px)`
-                }}/>
+            {closestSpace &&
+                <S.DropPreview
+                    as={motion.div}
+                    initial={initial}
+                    animate={animate}
+                    exit={exit}
+                    transition={{
+                        duration: .15,
+                        ease: 'easeOut'
+                    }}
+                    style={{
+                        width: ((dimensions.width / scale) - (columns + 1) * 12) * (widthPercentage / 100) + (12 * (width - 1)),
+                        height: ((dimensions.height / scale) - (rows + 1) * 12) * (heightPercentage / 100) + (12 * (height - 1)),
+                    }}/>
+            }
         </AnimatePresence>
     )
 }

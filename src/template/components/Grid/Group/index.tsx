@@ -48,11 +48,11 @@ const Group = ({
     const [dragOffset, setDragOffset] = useState({x: 0, y: 0});
     const [originalCoordinates, setOriginalCoordinates] = useState({x: 0, y: 0});
 
-    const mouseDownTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
-    const groupRef = useRef<HTMLDivElement>(null);
-
     const isDragging = currentlyDragging?.group === index;
     const isBeingDraggedOver = currentlyOver?.group === index;
+
+    const groupRef = useRef<HTMLDivElement>(null);
+    const isDraggingRef = useRef(false);
 
     const parentContainerWidth = dimensions?.width ? dimensions?.width : 0;
     const parentContainerHeight = dimensions?.height ? dimensions?.height : 0;
@@ -65,6 +65,9 @@ const Group = ({
 
     const visibleStartX = startX / 100;
     const visibleStartY = startY / 100;
+
+    const transitionTime = 150;
+    const transitionTimeSeconds = transitionTime / 1000;
 
     const translateValue = () => {
         if (isDragging) {
@@ -92,14 +95,13 @@ const Group = ({
         setYPos(startY);
         if (!mouseIsDown) return;
 
-        if (mouseDownTimeout.current) {
-            clearTimeout(mouseDownTimeout.current);
-        }
-
         setHasTransition(true);
         setCurrentlyDragging(null);
+        isDraggingRef.current = false;
         setMouseIsDown(false);
-        setTimeout(() => setHasTransition(false), 200);
+        setTimeout(() => {
+            setHasTransition(false)
+        }, transitionTime);
 
         onDrop();
 
@@ -109,26 +111,46 @@ const Group = ({
 
     const onDrop = () => {
         if (!currentlyOverRef?.current) return;
-        const closestSpace = closestAvailableGridSpace({
-            width,
-            height,
-            x: currentlyOverRef?.current.x,
-            y: currentlyOverRef?.current.y,
-            groupIndex: index
-        });
 
-        if (!closestSpace) return;
+        if (currentlyOverRef.current.group !== undefined && currentlyOverRef.current.itemIndex !== undefined) {
+            onChange((prev) => prev.map(p => {
+                if (!currentlyOverRef.current) return p;
 
-        onChange((prev) => prev.map(p => {
-            if (p.index !== index) return p;
-            return ({
-                ...p,
-                x: closestSpace.x,
-                y: closestSpace.y,
-                width: closestSpace.width,
-                height: closestSpace.height
-            })
-        }))
+                // New group
+                if (p.index === currentlyOverRef.current.group) {
+                    return ({
+                        ...p,
+                        items: [
+                            ...p.items.slice(0, currentlyOverRef.current.itemIndex),
+                            ...items,
+                            ...p.items.slice(currentlyOverRef.current.itemIndex)
+                        ]
+                    })
+                }
+                return p;
+            }).filter(p => p.index !== index))
+        } else {
+            const closestSpace = closestAvailableGridSpace({
+                width,
+                height,
+                x: currentlyOverRef?.current.x,
+                y: currentlyOverRef?.current.y,
+                groupIndex: index
+            });
+
+            if (!closestSpace) return;
+
+            onChange((prev) => prev.map(p => {
+                if (p.index !== index) return p;
+                return ({
+                    ...p,
+                    x: closestSpace.x,
+                    y: closestSpace.y,
+                    width: closestSpace.width,
+                    height: closestSpace.height
+                })
+            }))
+        }
 
         setCurrentlyOver(null);
         currentlyOverRef.current = null;
@@ -152,27 +174,30 @@ const Group = ({
         setOriginalCoordinates({
             x: centerOfGroupRectX,
             y: centerOfGroupRectY
-        })
+        });
 
         setHasTransition(true);
         setTimeout(() => {
+            if (!isDraggingRef.current) return;
             setHasTransition(false);
-        }, 200);
+        }, transitionTime);
 
-        setTimeout(() => setCurrentlyDragging({
+        // setTimeout(() => {
+        isDraggingRef.current = true;
+        setCurrentlyDragging({
             group: index,
             item: items.length === 1 ? items[0].index : undefined
-        }), 1);
+        });
+        // }, 1);
 
         window.removeEventListener('mousemove', onMouseMove);
     }
 
     const onDrag = (e: MouseEvent) => {
-        if (!isDragging || !groupRef.current) return;
+        if (!isDraggingRef.current || !groupRef.current) return;
 
         const groupRect = groupRef.current?.getBoundingClientRect();
         const centerOfGroupRectX = groupRect.x + (groupRect.width / 2);
-        const centerOfGroupRectY = groupRect.y + (groupRect.height / 2);
         const clientX = e.clientX;
         const clientY = e.clientY;
 
@@ -275,7 +300,7 @@ const Group = ({
                 top: `calc(${startY}% + 12px - ${y * 12 / rows}px)`,
 
                 transform: translateValue(),
-                transition: hasTransition ? 'transform 0.15s ease-out, box-shadow 0.15s ease-out, top 0.15s ease-out, left 0.15s ease-out, outline-color .15s ease-out' : 'box-shadow 0.15s ease-out, outline-color .15s ease-out',
+                transition: hasTransition ? `transform ${transitionTimeSeconds}s ease-out, box-shadow ${transitionTimeSeconds}s ease-out, top ${transitionTimeSeconds}s ease-out, left ${transitionTimeSeconds}s ease-out, outline-color ${transitionTimeSeconds}s ease-out, opacity ${transitionTimeSeconds}s ease-out` : `box-shadow ${transitionTimeSeconds}s ease-out, outline-color ${transitionTimeSeconds}s ease-out`,
             }}
             $isDragging={isDragging}
             $draggedOver={isBeingDraggedOver}
