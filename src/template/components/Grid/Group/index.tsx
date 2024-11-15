@@ -188,6 +188,7 @@ const Group = ({
             newCurrentlyOver = {
                 ...newCurrentlyOver,
                 group: spaceTakenBy.index,
+                itemIndex: 1
             }
         } else if ((newCurrentlyOver.x === currentlyOverRef.current?.x) && (newCurrentlyOver.y === currentlyOverRef.current?.y)) {
             return;

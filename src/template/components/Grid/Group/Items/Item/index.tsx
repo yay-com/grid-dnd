@@ -14,42 +14,34 @@ export type ItemProps = {
 
 const Item = ({component, index, groupIndex, newItem, items, itemIndex}: ItemProps) => {
     const left = (itemIndex / items) * 100;
-    const initial = {
+
+    const isFirstItem = itemIndex === 0;
+    const isLastItem = itemIndex === items - 1;
+
+    const hidden = {
         maxWidth: 0,
-        left: `${left}%`,
+        left: `${isFirstItem ? 0 : isLastItem ? 100 : left}%`,
+        ...(!isFirstItem && !isLastItem ? {
+            left: `${left + (100 / items / 2)}%`
+        } : {})
     };
     const animate = {
         maxWidth: `${100 / items}%`,
-        left: `${left}%`
+        left: `${left}%`,
     };
-    const exit = {
-        maxWidth: 0,
-    };
-
-    if (newItem) {
-        console.log(left)
-    }
 
     return (
         <S.Item
             as={motion.div}
-            initial={newItem ? initial : animate}
+            initial={newItem ? hidden : animate}
             animate={animate}
-            exit={exit}
-            transition={{
-                duration: 1,
-                ease: 'easeOut'
-            }}
+            exit={hidden}
             $newItem={newItem}
         >
             {component}
         </S.Item>
     )
 }
-
-// export default memo(Item, ((prevProps, nextProps) => {
-//     return prevProps.component === nextProps.component && prevProps.index === nextProps.index
-// }))
 
 export default memo(Item, ((prevProps, nextProps) => {
     return prevProps.component === nextProps.component && prevProps.index === nextProps.index && prevProps.newItem === nextProps.newItem && prevProps.items === nextProps.items && prevProps.itemIndex === nextProps.itemIndex

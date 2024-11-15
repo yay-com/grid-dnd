@@ -30,7 +30,7 @@ const Items = ({items, index, isBeingDraggedOver}: ItemsProps) => {
             // @ts-expect-error
             setCurrentlyOver({
                 ...currentlyOver,
-                itemIndex
+                itemIndex: 1
             });
         }
     }

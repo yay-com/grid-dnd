@@ -2,15 +2,23 @@
 
 import FixedAspectRatioContainer from "@components/FixedAspectRatioContainer";
 import Grid from "@components/Grid";
-import {useState} from "react";
+import {useEffect, useRef, useState} from "react";
 import * as S from "./styles";
 import {GridGroup} from "@components/Grid/context";
 
-const ExampleComponent = () => (
-    <S.Example>
-        Example
-    </S.Example>
-)
+const ExampleComponent = () => {
+    const renderCount = useRef(0);
+
+    useEffect(() => {
+        renderCount.current++;
+    })
+
+    return (
+        <S.Example>
+            #{renderCount.current} Renders
+        </S.Example>
+    )
+}
 
 export default function Home() {
     const [items, setItems] = useState<GridGroup[]>([
