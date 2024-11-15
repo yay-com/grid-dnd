@@ -25,7 +25,7 @@ export const Home = styled.div`
 export const Example = styled.div`
     width: 100%;
     height: 100%;
-    background: #677867;
+    background: #1e9ebd;
     display: flex;
     justify-content: center;
     align-items: center;

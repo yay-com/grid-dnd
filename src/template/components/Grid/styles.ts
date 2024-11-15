@@ -4,10 +4,11 @@ export const GridWrapper = styled.div`
     width: 100%;
     height: 100%;
     gap: 12px;
-    outline: 4px solid grey;
+    outline: 4px solid #33c7ff;
     padding: 24px;
-    background: lightgray;
+    background: #07273e;
     position: relative;
+    border-radius: 12px;
 `;
 
 export const GridContainer = styled.div`

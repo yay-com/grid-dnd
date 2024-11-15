@@ -182,13 +182,11 @@ const Group = ({
             setHasTransition(false);
         }, transitionTime);
 
-        // setTimeout(() => {
         isDraggingRef.current = true;
         setCurrentlyDragging({
             group: index,
             item: items.length === 1 ? items[0].index : undefined
         });
-        // }, 1);
 
         window.removeEventListener('mousemove', onMouseMove);
     }

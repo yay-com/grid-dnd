@@ -9,15 +9,7 @@ export const Item = styled.div<{ $newItem?: boolean }>`
     overflow: hidden;
 
     ${({$newItem}) => $newItem && css`
-        outline: 4px solid #73ff00;
         z-index: 1;
-    `} //&:first-of-type {
-            //    border-top-left-radius: 6px;
-            //    border-bottom-left-radius: 6px;
-            //}
-            //
-            //&:last-of-type {
-            //    border-top-right-radius: 6px;
-            //    border-bottom-right-radius: 6px;
-            //}
+        outline: 4px solid #FF0C5E;
+    `}
 `;
