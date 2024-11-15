@@ -135,15 +135,29 @@ const Group = ({
     }
 
     const onMouseMove = (e: MouseEvent) => {
-        if (!mouseIsDown) return;
+        if (!mouseIsDown || !groupRef.current) return;
 
-        setXPos(((e.clientX)) - dragOffset.x);
-        setYPos(((e.clientY)) - dragOffset.y);
+        const groupRect = groupRef.current?.getBoundingClientRect();
+        const centerOfGroupRectX = groupRect.x + (groupRect.width / 2);
+        const centerOfGroupRectY = groupRect.y + (groupRect.height / 2);
+        const clientX = e.clientX;
+        const clientY = e.clientY;
+
+        const newXCord = (clientX - centerOfGroupRectX) / scaleRef.current;
+        const newYCord = (clientY - centerOfGroupRectY) / scaleRef.current;
+
+        setXPos(newXCord);
+        setYPos(newYCord);
 
         setOriginalCoordinates({
-            x: e.clientX,
-            y: e.clientY
+            x: centerOfGroupRectX,
+            y: centerOfGroupRectY
         })
+
+        setHasTransition(true);
+        setTimeout(() => {
+            setHasTransition(false);
+        }, 200);
 
         setTimeout(() => setCurrentlyDragging({
             group: index,
@@ -156,13 +170,22 @@ const Group = ({
     const onDrag = (e: MouseEvent) => {
         if (!isDragging || !groupRef.current) return;
 
+        const groupRect = groupRef.current?.getBoundingClientRect();
+        const centerOfGroupRectX = groupRect.x + (groupRect.width / 2);
+        const centerOfGroupRectY = groupRect.y + (groupRect.height / 2);
+        const clientX = e.clientX;
+        const clientY = e.clientY;
+
         const differenceInCoordinates = {
-            x: e.clientX - originalCoordinates.x,
-            y: e.clientY - originalCoordinates.y
+            x: clientX - originalCoordinates.x,
+            y: clientY - originalCoordinates.y
         }
+
+        console.log(xPos, differenceInCoordinates.x)
 
         setXPos(differenceInCoordinates.x / scaleRef.current);
         setYPos(differenceInCoordinates.y / scaleRef.current);
+
 
         const newX = x + Math.round(differenceInCoordinates.x / widthPerColumn);
         const newY = y + Math.round(differenceInCoordinates.y / heightPerColumn);
@@ -188,11 +211,9 @@ const Group = ({
             const targetDiv = document.querySelector(`[data-items="${spaceTakenBy.index}"]`);
 
             if (targetDiv) {
-                const groupRect = groupRef.current.getBoundingClientRect();
                 const targetGroupRect = targetDiv.getBoundingClientRect();
 
                 const targetGroupRectX = targetGroupRect.x;
-                const centerOfGroupRectX = groupRect.x + (groupRect.width / 2);
                 const xInGroup = centerOfGroupRectX - targetGroupRectX;
 
                 itemIndex = Math.max(0, Math.min(Math.floor(xInGroup / (targetGroupRect.width / totalItemsInNewGroup)), totalItemsInNewGroup - 1));
