@@ -227,10 +227,6 @@ const Group = ({
         };
     }, [isDragging, dragOffset, mouseIsDown]);
 
-    // if (!currentlyDragging) {
-    //     console.log('unintended group re render')
-    // }
-
     return (
         <S.Group
             ref={groupRef}

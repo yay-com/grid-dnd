@@ -31,8 +31,10 @@ export const Group = styled.div<{ $isDragging: boolean, $draggedOver: boolean, $
         opacity: ${$isDragging ? 0.5 : 1};
         pointer-events: ${$isDragging ? 'none' : 'auto'};
 
-        &:hover {
-            outline-color: red;
-        }`
+        ${!$draggedOver && css`
+            &:hover {
+                outline-color: rgba(232, 59, 20, 0.8);
+            }
+        `}`
     };
 `;
