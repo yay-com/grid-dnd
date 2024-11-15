@@ -49,7 +49,8 @@ const Items = ({items, index, isBeingDraggedOver}: ItemsProps) => {
     }
 
     return (
-        <S.Items $isGrouped={items.length > 1} $draggedOver={isBeingDraggedOver} onMouseMove={onMouseOver}>
+        <S.Items $isGrouped={items.length > 1} $draggedOver={isBeingDraggedOver} onMouseMove={onMouseOver}
+                 data-items={index}>
             <S.ItemsWrapper>
                 <AnimatePresence>
                     {items.map((item, i) => (

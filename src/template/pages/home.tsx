@@ -5,6 +5,7 @@ import Grid from "@components/Grid";
 import {useEffect, useRef, useState} from "react";
 import * as S from "./styles";
 import {GridGroup} from "@components/Grid/context";
+import {v4} from "uuid";
 
 const ExampleComponent = () => {
     const renderCount = useRef(0);
@@ -21,187 +22,7 @@ const ExampleComponent = () => {
 }
 
 export default function Home() {
-    const [items, setItems] = useState<GridGroup[]>([
-        {
-            index: Math.random() * 1000,
-            x: 0,
-            y: 0,
-            width: 2,
-            height: 2,
-            items: [{
-                component: <ExampleComponent/>,
-                index: Math.random() * 1000,
-            }, {
-                component: <ExampleComponent/>,
-                index: Math.random() * 1000,
-            }]
-        },
-        {
-            index: Math.random() * 1000,
-            x: 0,
-            y: 2,
-            width: 2,
-            height: 2,
-            items: [{
-                component: <ExampleComponent/>,
-                index: Math.random() * 1000,
-            }]
-        },
-        {
-            index: Math.random() * 1000,
-            x: 2,
-            y: 2,
-            width: 2,
-            height: 2,
-            items: [{
-                component: <ExampleComponent/>,
-                index: Math.random() * 1000,
-            }]
-        },
-        // {
-        //     index: Math.random() * 1000,
-        //     x: 0,
-        //     y: 6,
-        //     width: 2,
-        //     height: 2,
-        //     items: [{
-        //         component: <ExampleComponent/>,
-        //         index: Math.random() * 1000,
-        //     }]
-        // },
-        // {
-        //     index: Math.random() * 1000,
-        //     x: 2,
-        //     y: 0,
-        //     width: 2,
-        //     height: 2,
-        //     items: [{
-        //         component: <ExampleComponent/>,
-        //         index: Math.random() * 1000,
-        //     }]
-        // },
-        // {
-        //     index: Math.random() * 1000,
-        //     x: 2,
-        //     y: 2,
-        //     width: 2,
-        //     height: 2,
-        //     items: [{
-        //         component: <ExampleComponent/>,
-        //         index: Math.random() * 1000,
-        //     }]
-        // },
-        // {
-        //     index: Math.random() * 1000,
-        //     x: 2,
-        //     y: 4,
-        //     width: 2,
-        //     height: 2,
-        //     items: [{
-        //         component: <ExampleComponent/>,
-        //         index: Math.random() * 1000,
-        //     }]
-        // },
-        // {
-        //     index: Math.random() * 1000,
-        //     x: 2,
-        //     y: 6,
-        //     width: 2,
-        //     height: 2,
-        //     items: [{
-        //         component: <ExampleComponent/>,
-        //         index: Math.random() * 1000,
-        //     }]
-        // },
-        // {
-        //     index: Math.random() * 1000,
-        //     x: 4,
-        //     y: 0,
-        //     width: 2,
-        //     height: 2,
-        //     items: [{
-        //         component: <ExampleComponent/>,
-        //         index: Math.random() * 1000,
-        //     }]
-        // },
-        // {
-        //     index: Math.random() * 1000,
-        //     x: 4,
-        //     y: 2,
-        //     width: 2,
-        //     height: 2,
-        //     items: [{
-        //         component: <ExampleComponent/>,
-        //         index: Math.random() * 1000,
-        //     }]
-        // },
-        // {
-        //     index: Math.random() * 1000,
-        //     x: 4,
-        //     y: 4,
-        //     width: 2,
-        //     height: 2,
-        //     items: [{
-        //         component: <ExampleComponent/>,
-        //         index: Math.random() * 1000,
-        //     }]
-        // },
-        // {
-        //     index: Math.random() * 1000,
-        //     x: 4,
-        //     y: 6,
-        //     width: 2,
-        //     height: 2,
-        //     items: [{
-        //         component: <ExampleComponent/>,
-        //         index: Math.random() * 1000,
-        //     }]
-        // },
-        // {
-        //     index: Math.random() * 1000,
-        //     x: 6,
-        //     y: 0,
-        //     width: 2,
-        //     height: 2,
-        //     items: [{
-        //         component: <ExampleComponent/>,
-        //         index: Math.random() * 1000,
-        //     }]
-        // },
-        // {
-        //     index: Math.random() * 1000,
-        //     x: 6,
-        //     y: 2,
-        //     width: 2,
-        //     height: 2,
-        //     items: [{
-        //         component: <ExampleComponent/>,
-        //         index: Math.random() * 1000,
-        //     }]
-        // },
-        // {
-        //     index: Math.random() * 1000,
-        //     x: 6,
-        //     y: 4,
-        //     width: 2,
-        //     height: 2,
-        //     items: [{
-        //         component: <ExampleComponent/>,
-        //         index: Math.random() * 1000,
-        //     }]
-        // },
-        // {
-        //     index: Math.random() * 1000,
-        //     x: 6,
-        //     y: 6,
-        //     width: 2,
-        //     height: 2,
-        //     items: [{
-        //         component: <ExampleComponent/>,
-        //         index: Math.random() * 1000,
-        //     }]
-        // },
-    ]);
+    const [items, setItems] = useState<GridGroup[]>([]);
     const [columns, setColumns] = useState(8);
     const [rows, setRows] = useState(8);
     const [aspectWidth, setAspectWidth] = useState(16);
@@ -260,6 +81,49 @@ export default function Home() {
         if (!item) return;
         setItems(prev => [...prev, item]);
     }
+
+    useEffect(() => {
+        if (!items.length) {
+            setItems([
+                {
+                    index: v4(),
+                    x: 0,
+                    y: 0,
+                    width: 2,
+                    height: 2,
+                    items: [{
+                        component: <ExampleComponent/>,
+                        index: v4(),
+                    }, {
+                        component: <ExampleComponent/>,
+                        index: v4(),
+                    }]
+                },
+                {
+                    index: v4(),
+                    x: 0,
+                    y: 2,
+                    width: 2,
+                    height: 2,
+                    items: [{
+                        component: <ExampleComponent/>,
+                        index: v4(),
+                    }]
+                },
+                {
+                    index: v4(),
+                    x: 2,
+                    y: 2,
+                    width: 2,
+                    height: 2,
+                    items: [{
+                        component: <ExampleComponent/>,
+                        index: v4(),
+                    }]
+                },
+            ])
+        }
+    }, []);
 
     return (
         <S.Home>

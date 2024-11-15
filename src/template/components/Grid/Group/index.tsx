@@ -88,26 +88,23 @@ const Group = ({
     };
 
     const onMouseUp = () => {
-        if (mouseIsDown) {
-            if (mouseDownTimeout.current) {
-                clearTimeout(mouseDownTimeout.current);
-            }
+        setXPos(startX);
+        setYPos(startY);
+        if (!mouseIsDown) return;
 
-            setHasTransition(true);
-            setCurrentlyDragging(null);
-            setMouseIsDown(false);
-            setXPos(startX);
-            setYPos(startY);
-            setTimeout(() => setHasTransition(false), 200);
-
-            onDrop();
-
-            window.removeEventListener('mouseup', onMouseUp);
-            window.removeEventListener('mousemove', onMouseMove);
-        } else {
-            setXPos(startX);
-            setYPos(startY);
+        if (mouseDownTimeout.current) {
+            clearTimeout(mouseDownTimeout.current);
         }
+
+        setHasTransition(true);
+        setCurrentlyDragging(null);
+        setMouseIsDown(false);
+        setTimeout(() => setHasTransition(false), 200);
+
+        onDrop();
+
+        window.removeEventListener('mouseup', onMouseUp);
+        window.removeEventListener('mousemove', onMouseMove);
     };
 
     const onDrop = () => {
@@ -184,11 +181,31 @@ const Group = ({
         });
 
 
-        if (spaceTakenBy && (currentlyOverRef?.current?.group !== spaceTakenBy.index)) {
+        if (spaceTakenBy) {
+            const totalItemsInNewGroup = spaceTakenBy.items.length + items.length;
+            let itemIndex = totalItemsInNewGroup - 1;
+
+            const targetDiv = document.querySelector(`[data-items="${spaceTakenBy.index}"]`);
+
+            if (targetDiv) {
+                const groupRect = groupRef.current.getBoundingClientRect();
+                const targetGroupRect = targetDiv.getBoundingClientRect();
+
+                const targetGroupRectX = targetGroupRect.x;
+                const centerOfGroupRectX = groupRect.x + (groupRect.width / 2);
+                const xInGroup = centerOfGroupRectX - targetGroupRectX;
+
+                itemIndex = Math.max(0, Math.min(Math.floor(xInGroup / (targetGroupRect.width / totalItemsInNewGroup)), totalItemsInNewGroup - 1));
+            }
+
+            if (spaceTakenBy.index === currentlyOverRef.current?.group && currentlyOverRef.current?.itemIndex === itemIndex) {
+                return;
+            }
+
             newCurrentlyOver = {
                 ...newCurrentlyOver,
                 group: spaceTakenBy.index,
-                itemIndex: 1
+                itemIndex: itemIndex
             }
         } else if ((newCurrentlyOver.x === currentlyOverRef.current?.x) && (newCurrentlyOver.y === currentlyOverRef.current?.y)) {
             return;
