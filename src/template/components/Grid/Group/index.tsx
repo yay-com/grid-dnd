@@ -181,8 +181,6 @@ const Group = ({
             y: clientY - originalCoordinates.y
         }
 
-        console.log(xPos, differenceInCoordinates.x)
-
         setXPos(differenceInCoordinates.x / scaleRef.current);
         setYPos(differenceInCoordinates.y / scaleRef.current);
 
