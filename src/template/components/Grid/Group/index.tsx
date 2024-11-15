@@ -227,7 +227,7 @@ const Group = ({
 
         if (spaceTakenBy) {
             const totalItemsInNewGroup = spaceTakenBy.items.length + items.length;
-            let itemIndex = items.length;
+            let itemIndex = -1;
 
             const targetDiv = document.querySelector(`[data-items="${spaceTakenBy.index}"]`);
 
@@ -244,10 +244,12 @@ const Group = ({
                 return;
             }
 
-            newCurrentlyOver = {
-                ...newCurrentlyOver,
-                group: spaceTakenBy.index,
-                itemIndex: itemIndex
+            if (itemIndex !== -1) {
+                newCurrentlyOver = {
+                    ...newCurrentlyOver,
+                    group: spaceTakenBy.index,
+                    itemIndex: itemIndex
+                }
             }
         } else if ((newCurrentlyOver.x === currentlyOverRef.current?.x) && (newCurrentlyOver.y === currentlyOverRef.current?.y)) {
             return;
