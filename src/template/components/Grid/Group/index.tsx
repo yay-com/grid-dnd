@@ -204,7 +204,7 @@ const Group = ({
 
         if (spaceTakenBy) {
             const totalItemsInNewGroup = spaceTakenBy.items.length + items.length;
-            let itemIndex = totalItemsInNewGroup - 1;
+            let itemIndex = items.length;
 
             const targetDiv = document.querySelector(`[data-items="${spaceTakenBy.index}"]`);
 
@@ -214,7 +214,7 @@ const Group = ({
                 const targetGroupRectX = targetGroupRect.x;
                 const xInGroup = centerOfGroupRectX - targetGroupRectX;
 
-                itemIndex = Math.max(0, Math.min(Math.floor(xInGroup / (targetGroupRect.width / totalItemsInNewGroup)), totalItemsInNewGroup - 1));
+                itemIndex = Math.max(0, Math.min(Math.floor(xInGroup / (targetGroupRect.width / totalItemsInNewGroup)), spaceTakenBy.items.length));
             }
 
             if (spaceTakenBy.index === currentlyOverRef.current?.group && currentlyOverRef.current?.itemIndex === itemIndex) {

@@ -7,33 +7,12 @@ import {memo} from "react";
 type ItemsProps = {
     index: GridGroup['index'],
     items: GridGroupItem[],
-    isBeingDraggedOver: boolean
+    isBeingDraggedOver: boolean,
 }
 
 const Items = ({items, index, isBeingDraggedOver}: ItemsProps) => {
-    const {groups, currentlyDragging, currentlyOver, setCurrentlyOver} = useGridContext();
+    const {groups, currentlyDragging, currentlyOver} = useGridContext();
     const draggedItems = groups.find(g => g.index === currentlyDragging?.group)?.items || [];
-
-    const onMouseOver = (e: React.MouseEvent<HTMLDivElement>) => {
-        if (!isBeingDraggedOver || !draggedItems) return;
-
-        const totalItemsLength = items.length + draggedItems?.length;
-
-        const rect = e.currentTarget.getBoundingClientRect();
-
-        const x = e.clientX - rect.left;
-
-        const itemIndex = Math.min(Math.floor(x / (rect.width / totalItemsLength)), items.length)
-
-        if (itemIndex !== currentlyOver?.itemIndex) {
-            // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-            // @ts-expect-error
-            setCurrentlyOver({
-                ...currentlyOver,
-                itemIndex: 1
-            });
-        }
-    }
 
     const getItemKey = (ind: number) => {
         if (!draggedItems.length || !isBeingDraggedOver || (currentlyOver?.itemIndex === undefined)) return ind;
@@ -49,7 +28,7 @@ const Items = ({items, index, isBeingDraggedOver}: ItemsProps) => {
     }
 
     return (
-        <S.Items $isGrouped={items.length > 1} $draggedOver={isBeingDraggedOver} onMouseMove={onMouseOver}
+        <S.Items $isGrouped={items.length > 1} $draggedOver={isBeingDraggedOver}
                  data-items={index}>
             <S.ItemsWrapper>
                 <AnimatePresence>
@@ -72,5 +51,5 @@ const Items = ({items, index, isBeingDraggedOver}: ItemsProps) => {
 export default memo(Items, (prevProps, nextProps) => {
     const itemsMatch = prevProps.items.length === nextProps.items.length;
     const draggedOverMatch = prevProps.isBeingDraggedOver === nextProps.isBeingDraggedOver;
-    return itemsMatch && draggedOverMatch;
+    return draggedOverMatch && itemsMatch;
 })
