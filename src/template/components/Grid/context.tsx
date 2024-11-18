@@ -33,7 +33,8 @@ export type GridContextType = {
     setCurrentlyOver: Dispatch<SetStateAction<GridContextType['currentlyOver']>>,
     setCurrentlyDragging: Dispatch<SetStateAction<GridContextType['currentlyDragging']>>,
     columns: number,
-    rows: number
+    rows: number,
+    allowDragOutside?: boolean
 }
 
 const GridContext = createContext<GridContextType>({
@@ -66,7 +67,8 @@ const GridProvider = ({
                           columns,
                           rows,
                           setCurrentlyOver,
-                          setCurrentlyDragging
+                          setCurrentlyDragging,
+                          allowDragOutside
                       }: {
     children: React.ReactNode,
     onChange: GridContextType['onChange'],
@@ -76,7 +78,8 @@ const GridProvider = ({
     currentlyDragging: GridContextType['currentlyDragging'],
     setCurrentlyDragging: GridContextType['setCurrentlyDragging'],
     columns: number,
-    rows: number
+    rows: number,
+    allowDragOutside?: boolean
 }) => {
     return (
         <GridContext.Provider value={{
@@ -87,7 +90,8 @@ const GridProvider = ({
             setCurrentlyDragging,
             columns,
             rows,
-            onChange
+            onChange,
+            allowDragOutside
         }}>
             {children}
         </GridContext.Provider>

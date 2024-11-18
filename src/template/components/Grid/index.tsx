@@ -10,13 +10,14 @@ export type GridProps = {
     columns: number;
     rows: number;
     groups: GridGroup[],
-    onChange: React.Dispatch<React.SetStateAction<GridGroup[]>>
+    onChange: React.Dispatch<React.SetStateAction<GridGroup[]>>,
+    allowDragOutside?: boolean
 }
 
-export default function Grid({columns, rows, groups, onChange}: GridProps) {
+export default function Grid({columns, rows, groups, onChange, allowDragOutside}: GridProps) {
     const [currentlyOver, setCurrentlyOver] = useState<GridContextType['currentlyOver']>(null);
     const [currentlyDragging, setCurrentlyDragging] = useState<GridContextType['currentlyDragging']>(null);
-    const [dimensions, setDimensions] = useState({width: 0, height: 0});
+    const [dimensions, setDimensions] = useState({width: 0, height: 0, x: 0, y: 0});
     const {scale, contentPosition} = useAspectRatioContext();
 
     const containerRef = useRef<HTMLDivElement>(null);
@@ -25,8 +26,8 @@ export default function Grid({columns, rows, groups, onChange}: GridProps) {
         const parentContainer = containerRef.current;
 
         if (!parentContainer) return;
-        const {width, height} = parentContainer.getBoundingClientRect();
-        setDimensions({width, height});
+        const {width, height, x, y} = parentContainer.getBoundingClientRect();
+        setDimensions({width, height, x, y});
     };
 
     useEffect(() => {
@@ -36,7 +37,7 @@ export default function Grid({columns, rows, groups, onChange}: GridProps) {
     return (
         <GridProvider currentlyOver={currentlyOver} currentlyDragging={currentlyDragging} groups={groups}
                       columns={columns} rows={rows} setCurrentlyDragging={setCurrentlyDragging}
-                      setCurrentlyOver={setCurrentlyOver} onChange={onChange}>
+                      setCurrentlyOver={setCurrentlyOver} onChange={onChange} allowDragOutside={allowDragOutside}>
             <S.GridWrapper>
                 <S.GridContainer ref={containerRef}>
                     <GridBackground columns={columns} rows={rows}/>

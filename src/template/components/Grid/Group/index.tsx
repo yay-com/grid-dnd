@@ -6,11 +6,16 @@ import {useAspectRatioContext} from "@components/FixedAspectRatioContainer/conte
 import useSpaceInfo from "@hooks/useSpaceInfo";
 import Items from "@components/Grid/Group/Items";
 
+const capValue = (value: number, min: number, max: number) => {
+    return Math.max(min, Math.min(max, value));
+}
 
 type GroupProps = {
     dimensions: {
         width: number,
-        height: number
+        height: number,
+        x: number,
+        y: number,
     }
 } & GridGroup;
 
@@ -31,6 +36,7 @@ const Group = ({
         setCurrentlyDragging,
         setCurrentlyOver,
         onChange,
+        allowDragOutside
     } = useGridContext();
     const {scaleRef} = useAspectRatioContext();
     const closestAvailableGridSpace = useClosestAvailableGridSpace();
@@ -71,7 +77,21 @@ const Group = ({
 
     const translateValue = () => {
         if (isDragging) {
-            return `translate(${xPos}px, ${yPos}px)`;
+            if (allowDragOutside) {
+                return `translate(${xPos}px, ${yPos}px)`;
+            }
+            const groupRect = groupRef.current?.getBoundingClientRect() as DOMRect;
+            const maxX = parentContainerWidth - 24 - groupRect.width;
+            const maxY = parentContainerHeight - 24 - groupRect.height;
+            const originalX = originalCoordinates.x - dimensions.x - (groupRect.width / 2) - 12;
+            const originalY = originalCoordinates.y - dimensions.y - (groupRect.height / 2) - 12;
+            const maxXFromOriginal = maxX - originalX;
+            const maxYFromOriginal = maxY - originalY;
+            const minXFromOriginal = 0 - originalX;
+            const minYFromOriginal = 0 - originalY;
+            const cappedX = capValue(xPos, minXFromOriginal / scaleRef.current, maxXFromOriginal / scaleRef.current);
+            const cappedY = capValue(yPos, minYFromOriginal / scaleRef.current, maxYFromOriginal / scaleRef.current);
+            return `translate(${cappedX}px, ${cappedY}px)`;
         }
         return "translate(0, 0)";
 

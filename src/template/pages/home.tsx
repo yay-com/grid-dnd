@@ -172,7 +172,7 @@ export default function Home() {
                 </S.Button>
             </S.Toolbar>
             <FixedAspectRatioContainer aspectRatio={aspectWidth / aspectHeight} width={width}>
-                <Grid columns={columns} rows={rows} groups={items} onChange={(newItems) => setItems(newItems)}/>
+                <Grid allowDragOutside={false} columns={columns} rows={rows} groups={items} onChange={(newItems) => setItems(newItems)}/>
             </FixedAspectRatioContainer>
         </S.Home>
     )
