@@ -188,10 +188,15 @@ const Group = ({
             item: items.length === 1 ? items[0].index : undefined
         });
 
+        onDrag(e, {
+            x: centerOfGroupRectX,
+            y: centerOfGroupRectY
+        })
+
         window.removeEventListener('mousemove', onMouseMove);
     }
 
-    const onDrag = (e: MouseEvent) => {
+    const onDrag = (e: MouseEvent, overrideOriginalCoordinates?: { x: number, y: number }) => {
         if (!isDraggingRef.current || !groupRef.current) return;
 
         const groupRect = groupRef.current?.getBoundingClientRect();
@@ -200,13 +205,12 @@ const Group = ({
         const clientY = e.clientY;
 
         const differenceInCoordinates = {
-            x: clientX - originalCoordinates.x,
-            y: clientY - originalCoordinates.y
+            x: clientX - (overrideOriginalCoordinates || originalCoordinates).x,
+            y: clientY - (overrideOriginalCoordinates || originalCoordinates).y
         }
 
         setXPos(differenceInCoordinates.x / scaleRef.current);
         setYPos(differenceInCoordinates.y / scaleRef.current);
-
 
         const newX = x + Math.round(differenceInCoordinates.x / widthPerColumn);
         const newY = y + Math.round(differenceInCoordinates.y / heightPerColumn);
