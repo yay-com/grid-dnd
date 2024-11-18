@@ -24,11 +24,13 @@ export type GridContextType = {
         y: number,
         group?: GridGroup['index'],
         item?: GridGroup['index'],
-        itemIndex?: number
+        itemIndex?: number,
+        width?: number,
+        height?: number
     } | null,
     currentlyDragging: {
         group?: GridGroup['index'],
-        item?: GridGroup['index']
+        item?: GridGroup['index'],
     } | null,
     setCurrentlyOver: Dispatch<SetStateAction<GridContextType['currentlyOver']>>,
     setCurrentlyDragging: Dispatch<SetStateAction<GridContextType['currentlyDragging']>>,

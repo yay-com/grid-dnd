@@ -10,7 +10,6 @@ export const Group = styled.div<{ $isDragging: boolean, $draggedOver: boolean, $
     cursor: grab;
     outline: 4px solid transparent;
     border-radius: 12px;
-    overflow: clip;
     transform-origin: 0 0;
     background: rgb(28, 121, 170);
 
@@ -37,4 +36,12 @@ export const Group = styled.div<{ $isDragging: boolean, $draggedOver: boolean, $
             }
         `}`
     };
+`;
+
+export const Clip = styled.div`
+    border-radius: 12px;
+    overflow: clip;
+    position: relative;
+    width: 100%;
+    height: 100%;
 `;
