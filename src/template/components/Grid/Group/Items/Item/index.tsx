@@ -9,7 +9,7 @@ export type ItemProps = {
     groupIndex: GridGroup['index'],
     newItem?: boolean,
     items: number,
-    itemIndex: number
+    itemIndex: number,
 } & GridGroupItem;
 
 const Item = ({component, index, groupIndex, newItem, items, itemIndex}: ItemProps) => {
@@ -37,6 +37,8 @@ const Item = ({component, index, groupIndex, newItem, items, itemIndex}: ItemPro
             animate={animate}
             exit={hidden}
             $newItem={newItem}
+            $first={isFirstItem}
+            $last={isLastItem}
         >
             {component}
         </S.Item>
