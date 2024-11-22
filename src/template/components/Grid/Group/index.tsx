@@ -47,12 +47,6 @@ const Group = ({
     const startX = (x / columns) * 100;
     const startY = (y / rows) * 100;
 
-    const parentContainerWidth = dimensions?.width ? dimensions?.width : 0;
-    const parentContainerHeight = dimensions?.height ? dimensions?.height : 0;
-
-    const widthPerColumn = ((parentContainerWidth - 24 * scaleRef.current) - ((columns - 1) * 12 * scaleRef.current)) / columns;
-    const heightPerColumn = ((parentContainerHeight - 24 * scaleRef.current) - ((rows - 1) * 12 * scaleRef.current)) / rows;
-
     const widthPercentage = useMemo(() => (width / columns) * 100, [width, columns]);
     const heightPercentage = useMemo(() => (height / rows) * 100, [height, rows]);
 
@@ -258,6 +252,12 @@ const Group = ({
         }
         if (!isDraggingRef.current || !groupRef.current) return;
 
+        const parentContainerWidth = dimensions?.width ? dimensions?.width : 0;
+        const parentContainerHeight = dimensions?.height ? dimensions?.height : 0;
+
+        const widthPerColumn = ((parentContainerWidth - 24 * scaleRef.current) - ((columns - 1) * 12 * scaleRef.current)) / columns;
+        const heightPerColumn = ((parentContainerHeight - 24 * scaleRef.current) - ((rows - 1) * 12 * scaleRef.current)) / rows;
+
         const groupRect = groupRef.current?.getBoundingClientRect();
         const centerOfGroupRectX = groupRect.x + (groupRect.width / 2);
         const clientX = e.clientX;
@@ -336,6 +336,12 @@ const Group = ({
         const usedCoordinates = overrideOriginalCoordinates || originalCoordinates;
 
         if (!groupRect) return;
+
+        const parentContainerWidth = dimensions?.width ? dimensions?.width : 0;
+        const parentContainerHeight = dimensions?.height ? dimensions?.height : 0;
+
+        const widthPerColumn = ((parentContainerWidth - 24 * scaleRef.current) - ((columns - 1) * 12 * scaleRef.current)) / columns;
+        const heightPerColumn = ((parentContainerHeight - 24 * scaleRef.current) - ((rows - 1) * 12 * scaleRef.current)) / rows;
 
         const clientX = e.clientX;
         const clientY = e.clientY;
