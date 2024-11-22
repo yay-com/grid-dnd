@@ -3,14 +3,16 @@ import useRevertScale from "@hooks/useRevertScale";
 
 export type HandleKey = "n" | "e" | "s" | "w" | "ne" | "nw" | "se" | "sw";
 
-const Handle = ({handle}: { handle: HandleKey }) => {
+const Handle = ({handle, active}: { handle: HandleKey, active: boolean }) => {
     const revertScale = useRevertScale();
+
+    const distance = -10;
 
     const handleStyle = (handle: HandleKey) => {
         switch (handle) {
             case "n":
                 return {
-                    top: -8,
+                    top: distance,
                     left: "50%",
                     transform: "translateX(-50%)",
                     cursor: "n-resize",
@@ -18,13 +20,13 @@ const Handle = ({handle}: { handle: HandleKey }) => {
             case "e":
                 return {
                     top: "50%",
-                    right: -8,
+                    right: distance,
                     transform: "translateY(-50%)",
                     cursor: "e-resize",
                 };
             case "s":
                 return {
-                    bottom: -8,
+                    bottom: distance,
                     left: "50%",
                     transform: "translateX(-50%)",
                     cursor: "s-resize",
@@ -32,38 +34,39 @@ const Handle = ({handle}: { handle: HandleKey }) => {
             case "w":
                 return {
                     top: "50%",
-                    left: -8,
+                    left: distance,
                     transform: "translateY(-50%)",
                     cursor: "w-resize",
                 };
             case "ne":
                 return {
-                    top: -8,
-                    right: -8,
+                    top: distance,
+                    right: distance,
                     cursor: "ne-resize"
                 };
             case "nw":
                 return {
-                    top: -8,
-                    left: -8,
+                    top: distance,
+                    left: distance,
                     cursor: "nw-resize"
                 };
             case "se":
                 return {
-                    bottom: -8,
-                    right: -8,
+                    bottom: distance,
+                    right: distance,
                     cursor: "se-resize"
                 };
             case "sw":
                 return {
-                    bottom: -8,
-                    left: -8,
+                    bottom: distance,
+                    left: distance,
                     cursor: "sw-resize",
                 };
         }
     }
 
     return <S.Handle
+        $active={active}
         data-resize-handle={handle}
         style={{
             ...handleStyle(handle),
@@ -72,12 +75,14 @@ const Handle = ({handle}: { handle: HandleKey }) => {
         }}/>;
 }
 
-export default function Resize() {
+export default function Resize({active}: {
+    active: HandleKey | null
+}) {
     const handles: HandleKey[] = ["se", "sw", "ne", "nw", "e", "n", "s", "w"];
     return (
         <>
             {handles.map((handle, index) => (
-                <Handle key={index} handle={handle}/>
+                <Handle key={index} handle={handle} active={active === handle}/>
             ))}
         </>
     )

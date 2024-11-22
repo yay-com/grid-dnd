@@ -11,10 +11,9 @@ export type GridProps = {
     rows: number;
     groups: GridGroup[],
     onChange: React.Dispatch<React.SetStateAction<GridGroup[]>>,
-    allowDragOutside?: boolean
 }
 
-export default function Grid({columns, rows, groups, onChange, allowDragOutside}: GridProps) {
+export default function Grid({columns, rows, groups, onChange}: GridProps) {
     const [currentlyOver, setCurrentlyOver] = useState<GridContextType['currentlyOver']>(null);
     const [currentlyDragging, setCurrentlyDragging] = useState<GridContextType['currentlyDragging']>(null);
     const [dimensions, setDimensions] = useState({width: 0, height: 0, x: 0, y: 0});
@@ -37,7 +36,7 @@ export default function Grid({columns, rows, groups, onChange, allowDragOutside}
     return (
         <GridProvider currentlyOver={currentlyOver} currentlyDragging={currentlyDragging} groups={groups}
                       columns={columns} rows={rows} setCurrentlyDragging={setCurrentlyDragging}
-                      setCurrentlyOver={setCurrentlyOver} onChange={onChange} allowDragOutside={allowDragOutside}>
+                      setCurrentlyOver={setCurrentlyOver} onChange={onChange}>
             <S.GridWrapper>
                 <S.GridContainer ref={containerRef}>
                     <GridBackground columns={columns} rows={rows}/>
