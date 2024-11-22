@@ -1,13 +1,18 @@
+import {HandleKey} from "@components/Grid/Group/Resize";
 import {GridGroup, useGridContext} from "@components/Grid/context";
 
 export default function useClosestAvailableGridSpace() {
     const {columns, rows, groups} = useGridContext();
 
-    const isSpaceAvailable = (posX: number, posY: number, width: number, height: number, ignoreGroupIndex?: GridGroup['index']) => {
-        // Check if the position is within bounds
-        if (posX + width > columns || posY + height > rows) return false;
+    const isSpaceAvailable = (
+        posX: number,
+        posY: number,
+        width: number,
+        height: number,
+        ignoreGroupIndex?: GridGroup['index']
+    ) => {
+        if (posX + width > columns || posY + height > rows || posX < 0 || posY < 0) return false;
 
-        // Check if there's overlap with any group except the ignored group
         for (const group of groups) {
             if (group.index === ignoreGroupIndex) continue;
             const overlapX = posX < group.x + group.width && posX + width > group.x;
@@ -17,14 +22,25 @@ export default function useClosestAvailableGridSpace() {
         return true;
     };
 
-    const findClosestPosition = (x: number, y: number, width: number, height: number, ignoreGroupIndex?: GridGroup['index']) => {
+    const findClosestPosition = (
+        fixedX: number,
+        fixedY: number,
+        width: number,
+        height: number,
+        handle: HandleKey | undefined,
+        ignoreGroupIndex?: GridGroup['index']
+    ) => {
         let closestPosition = null;
         let minDistance = Infinity;
 
         for (let posY = 0; posY <= rows - height; posY++) {
             for (let posX = 0; posX <= columns - width; posX++) {
+                // Adjust for the fixed corner
+                const adjustedX = handle === "ne" || handle === "n" || handle === "nw" ? posX + width - 1 : posX;
+                const adjustedY = handle === "nw" || handle === "w" || handle === "sw" ? posY + height - 1 : posY;
+
                 if (isSpaceAvailable(posX, posY, width, height, ignoreGroupIndex)) {
-                    const distance = Math.hypot(posX - x, posY - y);
+                    const distance = Math.hypot(adjustedX - fixedX, adjustedY - fixedY);
                     if (distance < minDistance) {
                         minDistance = distance;
                         closestPosition = {x: posX, y: posY, width, height};
@@ -40,32 +56,40 @@ export default function useClosestAvailableGridSpace() {
                 height,
                 x,
                 y,
-                groupIndex
+                groupIndex,
+                resizeHandle
             }: {
-        width: number,
-        height: number,
-        x: number,
-        y: number,
-        groupIndex?: GridGroup['index']
-    }): {
-        x: number,
-        y: number,
-        width: number,
-        height: number
-    } | false => {
+        width: number;
+        height: number;
+        x: number;
+        y: number;
+        groupIndex?: GridGroup['index'];
+        resizeHandle?: HandleKey;
+    }): { x: number; y: number; width: number; height: number } | false => {
         let attemptWidth = width;
         let attemptHeight = height;
 
+        // Fixed corner adjustments
+        const fixedX = resizeHandle === "ne" || resizeHandle === "n" || resizeHandle === "nw" ? x + width - 1 : x;
+        const fixedY = resizeHandle === "nw" || resizeHandle === "w" || resizeHandle === "sw" ? y + height - 1 : y;
+
         while (attemptWidth > 0 && attemptHeight > 0) {
-            const closest = findClosestPosition(x, y, attemptWidth, attemptHeight, groupIndex);
+            const closest = findClosestPosition(
+                fixedX,
+                fixedY,
+                attemptWidth,
+                attemptHeight,
+                resizeHandle,
+                groupIndex
+            );
             if (closest) return closest;
 
-            // If no space is found, reduce the dimensions
+            // Reduce dimensions if no space found
             if (attemptWidth > 1) attemptWidth--;
             else if (attemptHeight > 1) attemptHeight--;
             else break;
         }
 
         return false;
-    }
+    };
 }

@@ -1,4 +1,5 @@
 import {createContext, Dispatch, memo, ReactNode, SetStateAction, useContext} from "react";
+import {HandleKey} from "@components/Grid/Group/Resize";
 
 export type GridGroupItem = {
     index: GridGroup['index'],
@@ -26,7 +27,8 @@ export type GridContextType = {
         item?: GridGroup['index'],
         itemIndex?: number,
         width?: number,
-        height?: number
+        height?: number,
+        resize?: HandleKey
     } | null,
     currentlyDragging: {
         group?: GridGroup['index'],

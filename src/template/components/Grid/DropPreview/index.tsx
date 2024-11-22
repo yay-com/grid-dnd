@@ -26,7 +26,8 @@ export default function DropPreview({
         height: currentlyOver.height || group.height,
         x: currentlyOver.x,
         y: currentlyOver.y,
-        groupIndex: group.index
+        groupIndex: group.index,
+        resizeHandle: currentlyOver?.resize
     }) : false;
 
     const {width, height, x, y} = closestSpace || {
@@ -53,6 +54,8 @@ export default function DropPreview({
         opacity: 1,
         scale: 1,
         transform: `translate(${transX}px, ${transY}px) scale(1)`,
+        width: ((dimensions.width / scale) - (columns + 1) * 12) * (widthPercentage / 100) + (12 * (width - 1)),
+        height: ((dimensions.height / scale) - (rows + 1) * 12) * (heightPercentage / 100) + (12 * (height - 1)),
     }
     const exit = {
         opacity: 0,
@@ -66,15 +69,11 @@ export default function DropPreview({
                     as={motion.div}
                     initial={initial}
                     animate={animate}
-                    exit={exit}
                     transition={{
-                        duration: 0,
+                        duration: .15,
                         ease: 'easeOut'
                     }}
-                    style={{
-                        width: ((dimensions.width / scale) - (columns + 1) * 12) * (widthPercentage / 100) + (12 * (width - 1)),
-                        height: ((dimensions.height / scale) - (rows + 1) * 12) * (heightPercentage / 100) + (12 * (height - 1)),
-                    }}/>
+                    exit={exit}/>
             }
         </AnimatePresence>
     )

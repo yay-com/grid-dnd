@@ -161,7 +161,8 @@ const Group = ({
                 height: currentlyOverRef.current.height || height,
                 x: currentlyOverRef?.current.x,
                 y: currentlyOverRef?.current.y,
-                groupIndex: index
+                groupIndex: index,
+                resizeHandle: currentlyOverRef?.current.resize
             });
 
             if (!closestSpace) return;
@@ -369,12 +370,12 @@ const Group = ({
         let xMove = 0;
         let yMove = 0;
 
-        const minWidth = usedCoordinates.width / scaleRef.current;
-        const minHeight = usedCoordinates.height / scaleRef.current;
+        const minWidth = usedCoordinates.width / scaleRef.current - widthPerColumn / scaleRef.current;
+        const minHeight = usedCoordinates.height / scaleRef.current - heightPerColumn / scaleRef.current;
 
         switch (isResizingRef.current) {
             case "e":
-                widthMove = capValue(east, -minWidth, maxX);
+                widthMove = capValue(east, -minWidth, maxX)
                 break;
             case "ne":
                 widthMove = capValue(east, -minWidth, maxX);
@@ -421,14 +422,15 @@ const Group = ({
 
         const newX = x + Math.round(xMove * scaleRef.current / widthPerColumn);
         const newY = y + Math.round(yMove * scaleRef.current / heightPerColumn);
-        const newWidth = width + Math.round(widthMove * scaleRef.current / widthPerColumn);
-        const newHeight = height + Math.round(heightMove * scaleRef.current / heightPerColumn);
+        const newWidth = capValue(width + Math.round(widthMove * scaleRef.current / widthPerColumn), 1, columns - newX);
+        const newHeight = capValue(height + Math.round(heightMove * scaleRef.current / heightPerColumn), 1, rows - newY);
 
         const newCurrentlyOver = {
             x: newX,
             y: newY,
             width: newWidth,
-            height: newHeight
+            height: newHeight,
+            resize: isResizingRef?.current || undefined
         }
 
         setCurrentlyOver(newCurrentlyOver);
@@ -460,8 +462,9 @@ const Group = ({
 
         return () => {
             window.removeEventListener('mousemove', onDrag);
+            document.body.style.pointerEvents = 'auto';
         };
-    }, [isDragging, dragOffset, mouseIsDown]);
+    }, [isDragging, dragOffset, mouseIsDown, isResizing]);
 
     return (
         <S.Group

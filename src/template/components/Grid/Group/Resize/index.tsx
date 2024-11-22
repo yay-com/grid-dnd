@@ -4,13 +4,20 @@ import {useAspectRatioContext} from "@components/FixedAspectRatioContainer/conte
 
 export type HandleKey = "n" | "e" | "s" | "w" | "ne" | "nw" | "se" | "sw";
 
+const replaceInfinity = (value: number) => {
+    if ([Infinity, -Infinity].includes(value)) {
+        return 0;
+    }
+    return value;
+}
+
 const Handle = ({handle, active}: { handle: HandleKey, active: boolean }) => {
     const revertScale = useRevertScale();
     const {scaleRef} = useAspectRatioContext();
 
     const scale = scaleRef.current;
 
-    const distance = -10 / scale;
+    const distance = replaceInfinity(-10 / scale);
 
     const handleStyle = (handle: HandleKey) => {
         switch (handle) {
