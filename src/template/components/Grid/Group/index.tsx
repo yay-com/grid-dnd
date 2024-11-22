@@ -57,9 +57,6 @@ const Group = ({
     const widthPercentage = (width / columns) * 100;
     const heightPercentage = (height / rows) * 100;
 
-    const defaultWidth = ((parentContainerWidth * widthPercentage * .01) - 12 - (width * 12 / columns)) / scaleRef.current;
-    const defaultHeight = ((parentContainerHeight * heightPercentage * .01) - 12 - (height * 12 / rows)) / scaleRef.current;
-
     const [pos, setPos] = useState({
         x: startX,
         y: startY,
@@ -72,7 +69,7 @@ const Group = ({
     const [mouseIsDown, setMouseIsDown] = useState(false);
     const [hasTransition, setHasTransition] = useState(false);
     const [dragOffset, setDragOffset] = useState({x: 0, y: 0});
-    const [originalCoordinates, setOriginalCoordinates] = useState({x: 0, y: 0});
+    const [originalCoordinates, setOriginalCoordinates] = useState({x: 0, y: 0, width: 0, height: 0});
     const [isResizing, setIsResizing] = useState<HandleKey | null>(null);
 
     const isDragging = currentlyDragging?.group === index;
@@ -88,22 +85,21 @@ const Group = ({
     const transitionTime = 150;
     const transitionTimeSeconds = transitionTime / 1000;
 
+    const minX = (dimensions.x - originalCoordinates.x) / scaleRef.current + originalCoordinates.width / 2 / scaleRef.current + 12;
+    const maxX = (dimensions.x + dimensions.width - originalCoordinates.x) / scaleRef.current - originalCoordinates.width / 2 / scaleRef.current - 12;
+    const minY = (dimensions.y - originalCoordinates.y) / scaleRef.current + originalCoordinates.height / 2 / scaleRef.current + 12;
+    const maxY = (dimensions.y + dimensions.height - originalCoordinates.y) / scaleRef.current - originalCoordinates.height / 2 / scaleRef.current - 12;
+
     const translateValue = () => {
         if (isDragging) {
             if (allowDragOutside) {
                 return `translate(${pos.x}px, ${pos.y}px)`;
             }
-            const groupRect = groupRef.current?.getBoundingClientRect() as DOMRect;
-            const maxX = parentContainerWidth - 24 - groupRect.width;
-            const maxY = parentContainerHeight - 24 - groupRect.height;
-            const originalX = originalCoordinates.x - dimensions.x - (isDraggingRef.current ? 0 : (groupRect.width / 2)) - 12;
-            const originalY = originalCoordinates.y - dimensions.y - (isDraggingRef.current ? 0 : (groupRect.height / 2)) - 12;
-            const maxXFromOriginal = maxX - originalX;
-            const maxYFromOriginal = maxY - originalY;
-            const minXFromOriginal = 0 - originalX;
-            const minYFromOriginal = 0 - originalY;
-            const cappedX = capValue(pos.x, minXFromOriginal / scaleRef.current, maxXFromOriginal / scaleRef.current);
-            const cappedY = capValue(pos.y, minYFromOriginal / scaleRef.current, maxYFromOriginal / scaleRef.current);
+
+
+            const cappedX = capValue(pos.x, minX, maxX);
+            const cappedY = capValue(pos.y, minY, maxY);
+
             return `translate(${cappedX}px, ${cappedY}px)`;
         }
         return "translate(0, 0)";
@@ -235,17 +231,12 @@ const Group = ({
             })
         }
 
-        if (isResizingRef.current) {
-            setOriginalCoordinates({
-                x: e.clientX,
-                y: e.clientY
-            })
-        } else {
-            setOriginalCoordinates({
-                x: centerOfGroupRectX,
-                y: centerOfGroupRectY
-            });
-        }
+        setOriginalCoordinates({
+            x: centerOfGroupRectX,
+            y: centerOfGroupRectY,
+            width: groupRect.width,
+            height: groupRect.height
+        });
 
         setHasTransition(true);
         setTimeout(() => {
@@ -261,15 +252,22 @@ const Group = ({
 
         onDrag(e, {
             x: centerOfGroupRectX,
-            y: centerOfGroupRectY
+            y: centerOfGroupRectY,
+            width: groupRect.width,
+            height: groupRect.height
         })
 
         window.removeEventListener('mousemove', onMouseMove);
     }
 
-    const onDrag = (e: MouseEvent, overrideOriginalCoordinates?: { x: number, y: number }) => {
+    const onDrag = (e: MouseEvent, overrideOriginalCoordinates?: {
+        x: number,
+        y: number,
+        width: number,
+        height: number
+    }) => {
         if (isResizingRef.current) {
-            return onResizeDrag(e);
+            return onResizeDrag(e, overrideOriginalCoordinates);
         }
         if (!isDraggingRef.current || !groupRef.current) return;
 
@@ -340,8 +338,15 @@ const Group = ({
         setCurrentlyOver(newCurrentlyOver);
     };
 
-    const onResizeDrag = (e: MouseEvent) => {
+    const onResizeDrag = (e: MouseEvent, overrideOriginalCoordinates?: {
+        x: number,
+        y: number,
+        width: number,
+        height: number
+    }) => {
         const groupRect = groupRef.current?.getBoundingClientRect();
+
+        const usedCoordinates = overrideOriginalCoordinates || originalCoordinates;
 
         if (!groupRect) return;
 
@@ -349,13 +354,16 @@ const Group = ({
         const clientY = e.clientY;
 
         const differenceInCoordinates = {
-            x: clientX - originalCoordinates.x,
-            y: clientY - originalCoordinates.y
+            x: (clientX - (usedCoordinates.x - usedCoordinates.width / 2)) / scaleRef.current,
+            y: (clientY - (usedCoordinates.y - usedCoordinates.height / 2)) / scaleRef.current
         }
 
+        const south = (clientY - (usedCoordinates.y)) / scaleRef.current - usedCoordinates.height / 2 / scaleRef.current;
+        const east = (clientX - (usedCoordinates.x)) / scaleRef.current - usedCoordinates.width / 2 / scaleRef.current;
+
         setResizeAdjustment({
-            width: differenceInCoordinates.x / scaleRef.current,
-            height: differenceInCoordinates.y / scaleRef.current
+            width: differenceInCoordinates.x,
+            height: differenceInCoordinates.y
         })
 
         let widthMove = 0;
@@ -365,40 +373,47 @@ const Group = ({
 
         switch (isResizingRef.current) {
             case "e":
-                widthMove = differenceInCoordinates.x / scaleRef.current;
+                widthMove = capValue(east, 0, maxX);
                 break;
             case "ne":
-                widthMove = differenceInCoordinates.x / scaleRef.current;
-                heightMove = -differenceInCoordinates.y / scaleRef.current;
-                yMove = differenceInCoordinates.y / scaleRef.current;
+                widthMove = capValue(east, 0, maxX);
+                heightMove = capValue(-differenceInCoordinates.y, 0, -minY);
+                yMove = -heightMove;
                 break;
             case "n":
-                heightMove = -differenceInCoordinates.y / scaleRef.current;
-                yMove = differenceInCoordinates.y / scaleRef.current;
+                heightMove = capValue(-differenceInCoordinates.y, 0, -minY);
+                yMove = -heightMove;
                 break;
             case "nw":
-                widthMove = -differenceInCoordinates.x / scaleRef.current;
-                heightMove = -differenceInCoordinates.y / scaleRef.current;
-                xMove = differenceInCoordinates.x / scaleRef.current;
-                yMove = differenceInCoordinates.y / scaleRef.current;
+                widthMove = capValue(-differenceInCoordinates.x, 0, -minX);
+                xMove = -widthMove;
+                heightMove = capValue(-differenceInCoordinates.y, 0, -minY);
+                yMove = -heightMove;
                 break;
             case "w":
-                widthMove = -differenceInCoordinates.x / scaleRef.current;
-                xMove = differenceInCoordinates.x / scaleRef.current;
+                widthMove = capValue(-differenceInCoordinates.x, 0, -minX);
+                xMove = -widthMove;
                 break;
             case "sw":
-                widthMove = -differenceInCoordinates.x / scaleRef.current;
-                heightMove = differenceInCoordinates.y / scaleRef.current;
-                xMove = differenceInCoordinates.x / scaleRef.current;
+                widthMove = capValue(-differenceInCoordinates.x, 0, -minX);
+                xMove = -widthMove;
+                heightMove = capValue(south, 0, maxY);
                 break;
             case "s":
-                heightMove = differenceInCoordinates.y / scaleRef.current;
+                heightMove = capValue(south, 0, maxY);
                 break;
             case "se":
-                widthMove = differenceInCoordinates.x / scaleRef.current;
-                heightMove = differenceInCoordinates.y / scaleRef.current
+                widthMove = capValue(east, 0, maxX);
+                heightMove = capValue(south, 0, maxY);
                 break;
         }
+
+        // console.log(maxX)
+        //
+        // widthMove = capValue(widthMove, 0, maxX);
+        // heightMove = capValue(heightMove, 0, maxY);
+        // xMove = capValue(xMove, minX, maxX);
+        // yMove = capValue(yMove, minY, maxY);
 
         setResizeAdjustment({
             width: widthMove,
@@ -408,58 +423,6 @@ const Group = ({
             x: xMove,
             y: yMove
         })
-
-        // switch (isResizingRef.current) {
-        //     case "e":
-        //         setResizeAdjustment({
-        //             width: differenceInCoordinates.x / scaleRef.current,
-        //             height: 0
-        //         });
-        //         break;
-        //     case "ne":
-        //         setResizeAdjustment({
-        //             width: differenceInCoordinates.x / scaleRef.current,
-        //             height: -differenceInCoordinates.y / scaleRef.current
-        //         });
-        //         setPos({})
-        //         break;
-        //     case "n":
-        //         setResizeAdjustment({
-        //             width: 0,
-        //             height: differenceInCoordinates.y / scaleRef.current
-        //         })
-        //         break;
-        //     case "nw":
-        //         setResizeAdjustment({
-        //             width: -differenceInCoordinates.x / scaleRef.current,
-        //             height: -differenceInCoordinates.y / scaleRef.current
-        //         })
-        //         break;
-        //     case "w":
-        //         setResizeAdjustment({
-        //             width: -differenceInCoordinates.x / scaleRef.current,
-        //             height: 0
-        //         })
-        //         break;
-        //     case "sw":
-        //         setResizeAdjustment({
-        //             width: -differenceInCoordinates.x / scaleRef.current,
-        //             height: differenceInCoordinates.y / scaleRef.current
-        //         })
-        //         break;
-        //     case "s":
-        //         setResizeAdjustment({
-        //             width: 0,
-        //             height: differenceInCoordinates.y / scaleRef.current
-        //         })
-        //         break;
-        //     case "se":
-        //         setResizeAdjustment({
-        //             width: differenceInCoordinates.x / scaleRef.current,
-        //             height: differenceInCoordinates.y / scaleRef.current
-        //         })
-        //         break;
-        // }
     }
 
     useEffect(() => {

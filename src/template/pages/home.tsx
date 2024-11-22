@@ -103,18 +103,7 @@ export default function Home() {
                     index: v4(),
                     x: 0,
                     y: 2,
-                    width: 2,
-                    height: 2,
-                    items: [{
-                        component: <ExampleComponent/>,
-                        index: v4(),
-                    }]
-                },
-                {
-                    index: v4(),
-                    x: 2,
-                    y: 2,
-                    width: 2,
+                    width: 3,
                     height: 2,
                     items: [{
                         component: <ExampleComponent/>,
