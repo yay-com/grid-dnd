@@ -163,8 +163,8 @@ const Group = ({
             }).filter(p => p.index !== index))
         } else {
             const closestSpace = closestAvailableGridSpace({
-                width,
-                height,
+                width: currentlyOverRef.current.width || width,
+                height: currentlyOverRef.current.height || height,
                 x: currentlyOverRef?.current.x,
                 y: currentlyOverRef?.current.y,
                 groupIndex: index
@@ -190,6 +190,7 @@ const Group = ({
 
     const onResize = () => {
         setIsResizing(null);
+        onDrop();
         isResizingRef.current = null;
     }
 
@@ -405,11 +406,27 @@ const Group = ({
         setResizeAdjustment({
             width: widthMove,
             height: heightMove
-        })
+        });
+
         setPos({
             x: xMove,
             y: yMove
-        })
+        });
+
+        const newX = x + Math.round(xMove * scaleRef.current / widthPerColumn);
+        const newY = y + Math.round(yMove * scaleRef.current / heightPerColumn);
+        const newWidth = width + Math.round(widthMove * scaleRef.current / widthPerColumn);
+        const newHeight = height + Math.round(heightMove * scaleRef.current / heightPerColumn);
+
+        const newCurrentlyOver = {
+            x: newX,
+            y: newY,
+            width: newWidth,
+            height: newHeight
+        }
+
+        setCurrentlyOver(newCurrentlyOver);
+        currentlyOverRef.current = newCurrentlyOver;
     }
 
     useEffect(() => {

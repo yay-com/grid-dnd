@@ -22,8 +22,8 @@ export default function DropPreview({
     const visible = !(!currentlyOver || !currentlyDragging || !group || currentlyOver.group);
 
     const closestSpace = visible ? closestAvailableGridSpace({
-        width: group.width,
-        height: group.height,
+        width: currentlyOver.width || group.width,
+        height: currentlyOver.height || group.height,
         x: currentlyOver.x,
         y: currentlyOver.y,
         groupIndex: group.index
@@ -68,7 +68,7 @@ export default function DropPreview({
                     animate={animate}
                     exit={exit}
                     transition={{
-                        duration: .15,
+                        duration: 0,
                         ease: 'easeOut'
                     }}
                     style={{

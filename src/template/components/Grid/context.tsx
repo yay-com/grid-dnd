@@ -102,7 +102,7 @@ export default memo(GridProvider, (prevProps, nextProps) => {
             return item.index === nextProps.groups[index].items[itemIndex].index;
         });
     }, prevProps.groups);
-    const currentlyOverMatch = prevProps.currentlyOver?.x === nextProps.currentlyOver?.x && prevProps.currentlyOver?.y === nextProps.currentlyOver?.y && prevProps.currentlyOver?.group === nextProps.currentlyOver?.group && prevProps.currentlyOver?.item === nextProps.currentlyOver?.item && prevProps.currentlyOver?.itemIndex === nextProps.currentlyOver?.itemIndex;
+    const currentlyOverMatch = prevProps.currentlyOver?.x === nextProps.currentlyOver?.x && prevProps.currentlyOver?.y === nextProps.currentlyOver?.y && prevProps.currentlyOver?.group === nextProps.currentlyOver?.group && prevProps.currentlyOver?.item === nextProps.currentlyOver?.item && prevProps.currentlyOver?.itemIndex === nextProps.currentlyOver?.itemIndex && prevProps.currentlyOver?.width === nextProps.currentlyOver?.width && prevProps.currentlyOver?.height === nextProps.currentlyOver?.height;
     const currentlyDraggingMatch = prevProps.currentlyDragging?.group === nextProps.currentlyDragging?.group && prevProps.currentlyDragging?.item === nextProps.currentlyDragging?.item;
     const columnsMatch = prevProps.columns === nextProps.columns;
     const rowsMatch = prevProps.rows === nextProps.rows;
