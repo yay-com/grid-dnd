@@ -1,12 +1,16 @@
 import * as S from "./styles";
 import useRevertScale from "@hooks/useRevertScale";
+import {useAspectRatioContext} from "@components/FixedAspectRatioContainer/context";
 
 export type HandleKey = "n" | "e" | "s" | "w" | "ne" | "nw" | "se" | "sw";
 
 const Handle = ({handle, active}: { handle: HandleKey, active: boolean }) => {
     const revertScale = useRevertScale();
+    const {scaleRef} = useAspectRatioContext();
 
-    const distance = -10;
+    const scale = scaleRef.current;
+
+    const distance = -10 / scale;
 
     const handleStyle = (handle: HandleKey) => {
         switch (handle) {

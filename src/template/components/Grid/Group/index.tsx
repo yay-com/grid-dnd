@@ -1,6 +1,6 @@
 import {GridContextType, GridGroup, useGridContext} from "@components/Grid/context";
 import * as S from "./styles";
-import {memo, useEffect, useRef, useState} from "react";
+import {memo, useEffect, useMemo, useRef, useState} from "react";
 import useClosestAvailableGridSpace from "@hooks/useClosestAvailableGridSpace";
 import {useAspectRatioContext} from "@components/FixedAspectRatioContainer/context";
 import useSpaceInfo from "@hooks/useSpaceInfo";
@@ -53,8 +53,8 @@ const Group = ({
     const widthPerColumn = ((parentContainerWidth - 24 * scaleRef.current) - ((columns - 1) * 12 * scaleRef.current)) / columns;
     const heightPerColumn = ((parentContainerHeight - 24 * scaleRef.current) - ((rows - 1) * 12 * scaleRef.current)) / rows;
 
-    const widthPercentage = (width / columns) * 100;
-    const heightPercentage = (height / rows) * 100;
+    const widthPercentage = useMemo(() => (width / columns) * 100, [width, columns]);
+    const heightPercentage = useMemo(() => (height / rows) * 100, [height, rows]);
 
     const [pos, setPos] = useState({
         x: startX,
