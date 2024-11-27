@@ -1,5 +1,11 @@
 import * as S from "./styles";
-import {useGridContext} from "@components/Grid/context";
+import {
+    useColumnsSelector,
+    useCurrentlyDraggingSelector,
+    useCurrentlyOverSelector,
+    useGroupsSelector,
+    useRowsSelector
+} from "@components/Grid/context";
 import {useAspectRatioScaleRef} from "@components/FixedAspectRatioContainer/context";
 import useClosestAvailableGridSpace from "@hooks/useClosestAvailableGridSpace";
 import {AnimatePresence, motion} from "framer-motion";
@@ -13,7 +19,11 @@ export default function DropPreview({
     }
 }) {
     const scaleRef = useAspectRatioScaleRef();
-    const {currentlyOver, currentlyDragging, groups, columns, rows} = useGridContext();
+    const currentlyOver = useCurrentlyOverSelector();
+    const currentlyDragging = useCurrentlyDraggingSelector();
+    const rows = useRowsSelector();
+    const columns = useColumnsSelector();
+    const groups = useGroupsSelector();
 
     const closestAvailableGridSpace = useClosestAvailableGridSpace();
 

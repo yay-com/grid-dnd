@@ -1,9 +1,11 @@
-import {useGridContext} from "@components/Grid/context";
+import {useColumnsSelector, useRowsSelector} from "@components/Grid/context";
 import * as S from "./styles";
 import {memo} from "react";
 
 const GridDots = () => {
-    const {columns, rows} = useGridContext();
+    const columns = useColumnsSelector();
+    const rows = useRowsSelector();
+
     return (
         <S.GridDotContainer
             style={{
@@ -28,7 +30,8 @@ const GridBox = ({index}: {
 }
 
 const GridBoxes = () => {
-    const {columns, rows} = useGridContext();
+    const columns = useColumnsSelector();
+    const rows = useRowsSelector();
 
     return (
         <S.GridBoxContainer

@@ -30,14 +30,15 @@ const Group = ({
                    dimensions
                }: GroupProps) => {
     const {
-        columns,
-        rows,
+        groups,
         currentlyDragging,
         currentlyOver,
+        onChange,
+        columns,
+        rows,
         setCurrentlyDragging,
         setCurrentlyOver,
-        onChange,
-    } = useGridContext();
+    } = useGridContext((state => state));
     const scaleRef = useAspectRatioScaleRef();
     const closestAvailableGridSpace = useClosestAvailableGridSpace();
     const spaceInfo = useSpaceInfo();
@@ -139,7 +140,7 @@ const Group = ({
         if (!currentlyOverRef?.current) return;
 
         if (currentlyOverRef.current.group !== undefined && currentlyOverRef.current.itemIndex !== undefined) {
-            onChange((prev) => prev.map(p => {
+            onChange(groups.map(p => {
                 if (!currentlyOverRef.current) return p;
 
                 // New group
@@ -167,7 +168,7 @@ const Group = ({
 
             if (!closestSpace) return;
 
-            onChange((prev) => prev.map(p => {
+            onChange(groups.map(p => {
                 if (p.index !== index) return p;
                 return ({
                     ...p,
@@ -491,7 +492,16 @@ const Group = ({
             $isGrouped={items.length > 1}
         >
             <S.Clip>
-                <Items items={items} index={index} isBeingDraggedOver={isBeingDraggedOver}/>
+                <Items
+                    items={items}
+                    index={index}
+                    isBeingDraggedOver={isBeingDraggedOver}
+                    {...isBeingDraggedOver ? {
+                        currentlyDragging,
+                        currentlyOver,
+                        groups
+                    } : {}}
+                />
             </S.Clip>
             <Resize active={isResizing}/>
         </S.Group>

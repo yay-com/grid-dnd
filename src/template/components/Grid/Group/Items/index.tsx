@@ -1,5 +1,5 @@
 import {AnimatePresence} from "framer-motion";
-import {GridGroup, GridGroupItem, useGridContext} from "@components/Grid/context";
+import {GridContextType, GridGroup, GridGroupItem} from "@components/Grid/context";
 import * as S from "./styles";
 import Item from "@components/Grid/Group/Items/Item";
 import {memo} from "react";
@@ -8,10 +8,12 @@ type ItemsProps = {
     index: GridGroup['index'],
     items: GridGroupItem[],
     isBeingDraggedOver: boolean,
+    currentlyDragging?: GridContextType['currentlyDragging'],
+    currentlyOver?: GridContextType['currentlyOver'],
+    groups?: GridGroup[]
 }
 
-const Items = ({items, index, isBeingDraggedOver}: ItemsProps) => {
-    const {groups, currentlyDragging, currentlyOver} = useGridContext();
+const Items = ({items, index, isBeingDraggedOver, currentlyDragging, currentlyOver, groups = []}: ItemsProps) => {
     const draggedItems = groups.find(g => g.index === currentlyDragging?.group)?.items || [];
 
     const getItemKey = (ind: number) => {
@@ -51,5 +53,8 @@ const Items = ({items, index, isBeingDraggedOver}: ItemsProps) => {
 export default memo(Items, (prevProps, nextProps) => {
     const itemsMatch = prevProps.items.length === nextProps.items.length;
     const draggedOverMatch = prevProps.isBeingDraggedOver === nextProps.isBeingDraggedOver;
-    return draggedOverMatch && itemsMatch;
+    const currentlyDraggingMatch = prevProps.currentlyDragging === nextProps.currentlyDragging;
+    const currentlyOverMatch = prevProps.currentlyOver === nextProps.currentlyOver;
+    const groupsMatch = prevProps.groups === nextProps.groups;
+    return draggedOverMatch && itemsMatch && currentlyDraggingMatch && currentlyOverMatch && groupsMatch;
 })

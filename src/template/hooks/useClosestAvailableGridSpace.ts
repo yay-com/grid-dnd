@@ -1,8 +1,10 @@
 import {HandleKey} from "@components/Grid/Group/Resize";
-import {GridGroup, useGridContext} from "@components/Grid/context";
+import {GridGroup, useColumnsSelector, useGroupsSelector, useRowsSelector} from "@components/Grid/context";
 
 export default function useClosestAvailableGridSpace() {
-    const {columns, rows, groups} = useGridContext();
+    const columns = useColumnsSelector();
+    const rows = useRowsSelector();
+    const groups = useGroupsSelector();
 
     const isSpaceAvailable = (
         posX: number,
