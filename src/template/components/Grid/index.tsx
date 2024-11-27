@@ -4,7 +4,7 @@ import GridProvider, {GridContextType, GridGroup} from "@components/Grid/context
 import Group from "@components/Grid/Group";
 import GridBackground from "@components/Grid/GridBackground";
 import DropPreview from "@components/Grid/DropPreview";
-import {useAspectRatioContext} from "@components/FixedAspectRatioContainer/context";
+import {useAspectRatioContentPosition, useAspectRatioScale} from "@components/FixedAspectRatioContainer/context";
 
 export type GridProps = {
     columns: number;
@@ -17,7 +17,8 @@ export default function Grid({columns, rows, groups, onChange}: GridProps) {
     const [currentlyOver, setCurrentlyOver] = useState<GridContextType['currentlyOver']>(null);
     const [currentlyDragging, setCurrentlyDragging] = useState<GridContextType['currentlyDragging']>(null);
     const [dimensions, setDimensions] = useState({width: 0, height: 0, x: 0, y: 0});
-    const {scale, contentPosition} = useAspectRatioContext();
+    const scale = useAspectRatioScale();
+    const contentPosition = useAspectRatioContentPosition();
 
     const containerRef = useRef<HTMLDivElement>(null);
 

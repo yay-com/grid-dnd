@@ -1,42 +1,45 @@
-import {createContext, useContext, useMemo} from "react";
+import {createContext, ReactNode, useContext} from "react";
+import {createStore, useStore} from "zustand";
 
-type AspectRatioContextProps = {
+// Define the type for the state
+type AspectRatioState = {
     scale: number;
     contentPosition: { x: number; y: number };
     scaleRef: React.MutableRefObject<number>;
+    setScale: (scale: number) => void;
+    setContentPosition: (position: { x: number; y: number }) => void;
 };
 
-const AspectRatioContext = createContext<AspectRatioContextProps | null>(null);
+const useAspectRatioStore = createStore<AspectRatioState>((set) => ({
+    scale: 1,
+    contentPosition: {x: 0, y: 0},
+    scaleRef: {current: 1},
+    setScale: (scale) => set({scale}),
+    setContentPosition: (position) => set({contentPosition: position}),
+}));
 
-export const AspectRatioProvider = ({
-                                        children,
-                                        scale = 1,
-                                        contentPosition = {x: 0, y: 0},
-                                        scaleRef,
-                                    }: {
-    children: React.ReactNode;
-    scale?: number;
-    contentPosition?: { x: number; y: number };
-    scaleRef: React.MutableRefObject<number>;
-}) => {
-    const value = useMemo(() => ({scale, contentPosition, scaleRef}), [scale, contentPosition, scaleRef]);
+const AspectRatioContext = createContext<typeof useAspectRatioStore | null>(null);
 
-    return <AspectRatioContext.Provider value={value}>{children}</AspectRatioContext.Provider>;
+export const AspectRatioProvider = ({children}: { children: ReactNode }) => {
+    return (
+        <AspectRatioContext.Provider value={useAspectRatioStore}>
+            {children}
+        </AspectRatioContext.Provider>
+    );
 };
 
-export const useAspectRatioContext = () => {
-    const context = useContext(AspectRatioContext);
-    if (!context) {
-        throw new Error("useAspectRatioContext must be used within an AspectRatioProvider");
+export const useAspectRatioSelector = <T, >(selector: (state: AspectRatioState) => T): T => {
+    const store = useContext(AspectRatioContext);
+    if (!store) {
+        throw new Error("useAspectRatioSelector must be used within an AspectRatioProvider");
     }
-    return context;
+    return useStore(store, selector);
 };
 
-export const useSelector = <T, >(
-    selector: (context: AspectRatioContextProps) => T
-): T => {
-    const context = useAspectRatioContext();
-    const selectedValue = selector(context);
+export const useAspectRatio = () => useAspectRatioSelector((state) => state);
 
-    return useMemo(() => selectedValue, [selectedValue]);
-};
+export const useAspectRatioScale = () => useAspectRatioSelector((state) => state.scale);
+
+export const useAspectRatioContentPosition = () => useAspectRatioSelector((state) => state.contentPosition);
+
+export const useAspectRatioScaleRef = () => useAspectRatioSelector((state) => state.scaleRef);

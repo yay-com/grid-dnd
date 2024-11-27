@@ -1,6 +1,6 @@
 import * as S from "./styles";
 import {useGridContext} from "@components/Grid/context";
-import {useAspectRatioContext} from "@components/FixedAspectRatioContainer/context";
+import {useAspectRatioScaleRef} from "@components/FixedAspectRatioContainer/context";
 import useClosestAvailableGridSpace from "@hooks/useClosestAvailableGridSpace";
 import {AnimatePresence, motion} from "framer-motion";
 
@@ -12,7 +12,7 @@ export default function DropPreview({
         height: number
     }
 }) {
-    const {scale} = useAspectRatioContext();
+    const scaleRef = useAspectRatioScaleRef();
     const {currentlyOver, currentlyDragging, groups, columns, rows} = useGridContext();
 
     const closestAvailableGridSpace = useClosestAvailableGridSpace();
@@ -43,8 +43,8 @@ export default function DropPreview({
     const startX = (x / columns) * 100;
     const startY = (y / rows) * 100;
 
-    const transX = ((startX / 100) * ((dimensions.width / scale) - 12) + 12);
-    const transY = ((startY / 100) * ((dimensions.height / scale) - 12)) + 12;
+    const transX = ((startX / 100) * ((dimensions.width / scaleRef.current) - 12) + 12);
+    const transY = ((startY / 100) * ((dimensions.height / scaleRef.current) - 12)) + 12;
 
     const initial = {
         opacity: 0,
@@ -54,8 +54,8 @@ export default function DropPreview({
         opacity: 1,
         scale: 1,
         transform: `translate(${transX}px, ${transY}px) scale(1)`,
-        width: ((dimensions.width / scale) - (columns + 1) * 12) * (widthPercentage / 100) + (12 * (width - 1)),
-        height: ((dimensions.height / scale) - (rows + 1) * 12) * (heightPercentage / 100) + (12 * (height - 1)),
+        width: ((dimensions.width / scaleRef.current) - (columns + 1) * 12) * (widthPercentage / 100) + (12 * (width - 1)),
+        height: ((dimensions.height / scaleRef.current) - (rows + 1) * 12) * (heightPercentage / 100) + (12 * (height - 1)),
     }
     const exit = {
         opacity: 0,

@@ -1,7 +1,7 @@
-import {useAspectRatioContext} from "@components/FixedAspectRatioContainer/context";
+import {useAspectRatioScale} from "@components/FixedAspectRatioContainer/context";
 
 export default function useRevertScale() {
-    const {scale} = useAspectRatioContext();
+    const scale = useAspectRatioScale();
 
     return (value: number) => value / scale;
 }

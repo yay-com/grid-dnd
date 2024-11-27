@@ -1,6 +1,6 @@
-import {useEffect, useRef, useState} from "react";
+import {AspectRatioProvider, useAspectRatioSelector} from "@components/FixedAspectRatioContainer/context";
 import * as S from "./styles";
-import {AspectRatioProvider} from "@components/FixedAspectRatioContainer/context";
+import {useEffect, useRef} from "react";
 
 type ContainerProps = {
     children: React.ReactNode;
@@ -8,12 +8,10 @@ type ContainerProps = {
     width?: number
 }
 
-export default function FixedAspectRatioContainer({children, aspectRatio = 16 / 9, width = 1920}: ContainerProps) {
-    const [scale, setScale] = useState(1);
-    const [contentPosition, setContentPosition] = useState({x: 0, y: 0});
+const Container = ({children, aspectRatio = 16 / 9, width = 1920}: ContainerProps) => {
+    const {scale, setScale, contentPosition, setContentPosition, scaleRef} = useAspectRatioSelector((state) => state);
 
     const containerRef = useRef<HTMLDivElement>(null);
-    const scaleRef = useRef(scale);
 
     const handleResize = () => {
         if (!containerRef.current) {
@@ -67,11 +65,19 @@ export default function FixedAspectRatioContainer({children, aspectRatio = 16 / 
                         left: `${contentPosition.x}px`,
                     }}
                 >
-                    <AspectRatioProvider scale={scale} contentPosition={contentPosition} scaleRef={scaleRef}>
-                        {children}
-                    </AspectRatioProvider>
+                    {children}
                 </S.ContentContainer>
             </S.VerticalContainer>
         </S.HorizontalContainer>
     );
+}
+
+export default function AspectRatioContainer(props: ContainerProps) {
+    return (
+        <AspectRatioProvider>
+            <Container {...props}>
+                {props.children}
+            </Container>
+        </AspectRatioProvider>
+    )
 }

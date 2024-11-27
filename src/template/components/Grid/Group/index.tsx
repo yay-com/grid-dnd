@@ -2,10 +2,10 @@ import {GridContextType, GridGroup, useGridContext} from "@components/Grid/conte
 import * as S from "./styles";
 import {memo, useEffect, useMemo, useRef, useState} from "react";
 import useClosestAvailableGridSpace from "@hooks/useClosestAvailableGridSpace";
-import {useAspectRatioContext} from "@components/FixedAspectRatioContainer/context";
 import useSpaceInfo from "@hooks/useSpaceInfo";
 import Items from "@components/Grid/Group/Items";
 import Resize, {HandleKey} from "@components/Grid/Group/Resize";
+import {useAspectRatioScaleRef} from "@components/FixedAspectRatioContainer/context";
 
 const capValue = (value: number, min: number, max: number) => {
     return Math.max(min, Math.min(max, value));
@@ -38,7 +38,7 @@ const Group = ({
         setCurrentlyOver,
         onChange,
     } = useGridContext();
-    const {scaleRef} = useAspectRatioContext();
+    const scaleRef = useAspectRatioScaleRef();
     const closestAvailableGridSpace = useClosestAvailableGridSpace();
     const spaceInfo = useSpaceInfo();
 
@@ -466,22 +466,26 @@ const Group = ({
         };
     }, [isDragging, dragOffset, mouseIsDown, isResizing]);
 
+    const groupStyle = useMemo(() => ({
+        width: `calc(${widthPercentage}% - 12px - ${width * 12 / columns}px + ${resizeAdjustment.width}px)`,
+        left: `calc(${startX}% + 12px - ${x * 12 / columns}px)`,
+        height: `calc(${heightPercentage}% - 12px - ${height * 12 / rows}px + ${resizeAdjustment.height}px)`,
+        top: `calc(${startY}% + 12px - ${y * 12 / rows}px)`,
+        transform: translateValue(),
+        transition: hasTransition
+            ? `${transitionTimeSeconds}s ease-out`
+            : `box-shadow ${transitionTimeSeconds}s ease-out, outline-color ${transitionTimeSeconds}s ease-out`,
+    }), [
+        widthPercentage, heightPercentage, resizeAdjustment, startX, startY,
+        width, x, columns, height, y, rows, translateValue, hasTransition,
+        transitionTimeSeconds
+    ]);
+
     return (
         <S.Group
             ref={groupRef}
             onMouseDown={onMouseDown as unknown as undefined}
-            style={{
-                width: `calc(${widthPercentage}% - 12px - ${width * 12 / columns}px + ${resizeAdjustment.width}px)`,
-                left: `calc(${startX}% + 12px - ${x * 12 / columns}px)`,
-
-                height: `calc(${heightPercentage}% - 12px - ${height * 12 / rows}px + ${resizeAdjustment.height}px)`,
-                top: `calc(${startY}% + 12px - ${y * 12 / rows}px)`,
-
-                transform: translateValue(),
-                transition: hasTransition ?
-                    `${transitionTimeSeconds}s ease-out`
-                    : `box-shadow ${transitionTimeSeconds}s ease-out, outline-color ${transitionTimeSeconds}s ease-out`,
-            }}
+            style={groupStyle}
             $isDragging={isDragging}
             $draggedOver={isBeingDraggedOver}
             $isGrouped={items.length > 1}

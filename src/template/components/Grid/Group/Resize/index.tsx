@@ -1,6 +1,6 @@
 import * as S from "./styles";
 import useRevertScale from "@hooks/useRevertScale";
-import {useAspectRatioContext} from "@components/FixedAspectRatioContainer/context";
+import {useAspectRatioScaleRef} from "@components/FixedAspectRatioContainer/context";
 
 export type HandleKey = "n" | "e" | "s" | "w" | "ne" | "nw" | "se" | "sw";
 
@@ -13,7 +13,7 @@ const replaceInfinity = (value: number) => {
 
 const Handle = ({handle, active}: { handle: HandleKey, active: boolean }) => {
     const revertScale = useRevertScale();
-    const {scaleRef} = useAspectRatioContext();
+    const scaleRef = useAspectRatioScaleRef();
 
     const scale = scaleRef.current;
 
