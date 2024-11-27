@@ -8,27 +8,27 @@ export const Toolbar = styled.div`
 
     input {
         color: white;
-        background: #343434;
+        background: #082d3b;
         padding: 8px;
-        border: 1px solid white;
+        border: 1px solid #2988a5;
         border-radius: 8px;
     }
 
     label {
-
+        color: #e8e8e8;
         flex-direction: column;
     }
 `;
 
 export const Button = styled.button`
-    background: #29a5a5;
+    background: #1e8ca1;
     color: white;
     padding: 10px 20px;
     border-radius: 5px;
     cursor: pointer;
 
     &:hover {
-        background: #33b8b8;
+        background: #2699af;
     }
 
     grid-column: 4;
@@ -37,11 +37,11 @@ export const Button = styled.button`
 export const Example = styled.div`
     width: 100%;
     height: 100%;
-    background: #1e9ebd;
+    background: #3297e8;
     display: flex;
     justify-content: center;
     align-items: center;
     font-size: 2rem;
-    color: white;
+    color: #ffffff;
     font-weight: 600;
 `;

@@ -29,7 +29,7 @@ export const Group = styled.div<{
 
     ${({$draggedOver, $isDragging}) => css`
         z-index: ${$isDragging ? 1 : 0};
-        outline-color: ${$draggedOver ? '#FF0C5E90' : $isDragging ? '#FF0C5E90' : 'transparent'};
+        outline-color: ${$draggedOver ? '#FF0C5E' : $isDragging ? '#FF0C5E' : 'transparent'};
         box-shadow: ${$draggedOver ? 'rgba(50, 50, 93, 0.25) 0 50px 100px -20px, rgba(0, 0, 0, 0.3) 0 30px 60px -30px' : 'none'};
         pointer-events: ${$isDragging ? 'none' : 'auto'};
         
@@ -39,7 +39,7 @@ export const Group = styled.div<{
 
         ${(!$draggedOver) && css`
             &:hover {
-                outline-color: #FF0C5E90;
+                outline-color: #FF0C5E;
                 z-index: 1;
 
                 ${Handle} {
@@ -56,5 +56,5 @@ export const Clip = styled.div`
     position: relative;
     width: 100%;
     height: 100%;
-    background: rgb(124, 240, 255);
+    background: rgb(24, 106, 165);
 `;

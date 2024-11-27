@@ -20,14 +20,14 @@ export const GridBoxContainer = styled(GridDotContainer)`
 `
 
 export const GridBox = styled.div`
-    background: #031b2a;
+    background: #000000;
     width: 100%;
     height: 100%;
     border-radius: 12px;
 `;
 
 export const GridDot = styled.div`
-    background: #13467f;
+    background: #474747;
     width: 100%;
     height: 100%;
     border-radius: 50%;

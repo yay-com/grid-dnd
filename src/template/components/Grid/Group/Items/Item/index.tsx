@@ -10,9 +10,10 @@ export type ItemProps = {
     newItem?: boolean,
     items: number,
     itemIndex: number,
+    groupDraggedOver?: boolean
 } & GridGroupItem;
 
-const Item = ({component, index, groupIndex, newItem, items, itemIndex}: ItemProps) => {
+const Item = ({component, index, groupIndex, newItem, items, itemIndex, groupDraggedOver}: ItemProps) => {
     const left = (itemIndex / items) * 100;
 
     const isFirstItem = itemIndex === 0;
@@ -39,6 +40,7 @@ const Item = ({component, index, groupIndex, newItem, items, itemIndex}: ItemPro
             $newItem={newItem}
             $first={isFirstItem}
             $last={isLastItem}
+            $groupDraggedOver={groupDraggedOver}
         >
             {component}
         </S.Item>
@@ -46,5 +48,5 @@ const Item = ({component, index, groupIndex, newItem, items, itemIndex}: ItemPro
 }
 
 export default memo(Item, ((prevProps, nextProps) => {
-    return prevProps.component === nextProps.component && prevProps.index === nextProps.index && prevProps.newItem === nextProps.newItem && prevProps.items === nextProps.items && prevProps.itemIndex === nextProps.itemIndex
+    return prevProps.component === nextProps.component && prevProps.index === nextProps.index && prevProps.newItem === nextProps.newItem && prevProps.items === nextProps.items && prevProps.itemIndex === nextProps.itemIndex && prevProps.groupDraggedOver === nextProps.groupDraggedOver;
 }));

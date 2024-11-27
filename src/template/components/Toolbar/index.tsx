@@ -21,7 +21,7 @@ import {
 } from "@components/FixedAspectRatioContainer/context";
 
 export const ExampleComponent = () => {
-    const renderCount = useRef(0);
+    const renderCount = useRef(1);
 
     useEffect(() => {
         renderCount.current++;
@@ -29,7 +29,7 @@ export const ExampleComponent = () => {
 
     return (
         <S.Example>
-            #{renderCount.current} Renders
+            {renderCount.current} Renders
         </S.Example>
     )
 }
@@ -134,8 +134,6 @@ const Toolbar = () => {
         if (!item) return;
         setGroups([...groups, item]);
     }
-
-    console.log(aspectHeight)
 
     return (
         <S.Toolbar>

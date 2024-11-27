@@ -37,7 +37,9 @@ const Items = ({items, index, isBeingDraggedOver, currentlyDragging, currentlyOv
                     {items.map((item, i) => (
                         <Item {...item} key={item.index} groupIndex={index}
                               items={isBeingDraggedOver ? (items.length + draggedItems.length) : items.length}
-                              itemIndex={getItemKey(i)}/>
+                              itemIndex={getItemKey(i)}
+                              groupDraggedOver={isBeingDraggedOver}
+                        />
                     ))}
                     {isBeingDraggedOver && draggedItems.map((item, i) => (
                         <Item {...item} key={item.index} groupIndex={index}
