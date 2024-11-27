@@ -31,32 +31,66 @@ export default function Home() {
 
     const findAvailablePosition = ({
                                        width,
-                                       height
+                                       height,
+                                       minWidth = 1,
+                                       minHeight = 1
                                    }: {
         width: number,
-        height: number
+        height: number,
+        minWidth?: number,
+        minHeight?: number
     }) => {
-        const takenPositions = items.map(({x, y, width, height}) => ({
+        const takenPositions = items.map(({ x, y, width, height }) => ({
             x,
             y,
             x2: x + width,
             y2: y + height
         }));
 
-        for (let x = 0; x < columns; x++) {
-            for (let y = 0; y < rows; y++) {
-                if (takenPositions.some(({x: takenX, y: takenY, x2, y2}) => {
-                    return x < x2 && x + width > takenX && y < y2 && y + height > takenY;
-                })) {
-                    continue;
-                }
+        // Function to check if a position is available (no overlap and within grid boundaries)
+        const isPositionAvailable = (x: number, y: number, width: number, height: number): boolean => {
+            // Ensure the item fits within the grid boundaries
+            if (x + width > columns || y + height > rows || x < 0 || y < 0) {
+                return false; // Out of bounds
+            }
 
-                return {x, y};
+            // Check for overlap with existing items
+            return !takenPositions.some(({ x: takenX, y: takenY, x2, y2 }) => {
+                return !(x + width <= takenX || x >= x2 || y + height <= takenY || y >= y2);
+            });
+        };
+
+        // Try placing the item at its current size, then shrink dimensions if necessary
+        // First check with original width and height, then shrink and recheck all positions
+        let currentWidth = width;
+        let currentHeight = height;
+
+        // Shrink width first, then height
+        while (currentWidth >= minWidth && currentHeight >= minHeight) {
+            // Loop over all positions and check if the item can fit in any of them
+            for (let x = 0; x < columns; x++) {
+                for (let y = 0; y < rows; y++) {
+                    if (isPositionAvailable(x, y, currentWidth, currentHeight)) {
+                        return { x, y, width: currentWidth, height: currentHeight };
+                    }
+                }
+            }
+
+            // If no position fits, shrink width (if possible)
+            if (currentWidth > minWidth) {
+                currentWidth--;
+            }
+            // If width can't shrink anymore, shrink height
+            else if (currentHeight > minHeight) {
+                currentHeight--;
+            } else {
+                break; // Exit if both dimensions are at the minimum size
             }
         }
 
+        // If no position is found, return null
         return null;
-    }
+    };
 
     const newItem = (): GridGroup | null => {
         const availablePos = findAvailablePosition({width: 2, height: 2});
@@ -67,8 +101,8 @@ export default function Home() {
             index: Math.random() * 1000,
             x: availablePos.x,
             y: availablePos.y,
-            width: 2,
-            height: 2,
+            width: availablePos.width,
+            height: availablePos.height,
             items: [{
                 component: <ExampleComponent/>,
                 index: Math.random() * 1000,
