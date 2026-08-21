@@ -2,7 +2,7 @@ import {styled} from "styled-components";
 
 export const Toolbar = styled.div`
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 12px;
     align-items: flex-end;
 
@@ -30,14 +30,12 @@ export const Button = styled.button`
     &:hover {
         background: #2699af;
     }
-
-    grid-column: 4;
 `;
 
 export const Example = styled.div`
     width: 100%;
     height: 100%;
-    background: #3297e8;
+    background: #6a8026;
     display: flex;
     justify-content: center;
     align-items: center;

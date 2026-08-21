@@ -5,7 +5,6 @@ import {Handle} from "@components/Grid/Group/Resize/styles";
 export const Group = styled.div<{
     $isDragging: boolean,
     $draggedOver: boolean,
-    $isGrouped: boolean,
 }>`
     width: 100%;
     height: 100%;
@@ -32,7 +31,7 @@ export const Group = styled.div<{
         outline-color: ${$draggedOver ? '#FF0C5E' : $isDragging ? '#FF0C5E' : 'transparent'};
         box-shadow: ${$draggedOver ? 'rgba(50, 50, 93, 0.25) 0 50px 100px -20px, rgba(0, 0, 0, 0.3) 0 30px 60px -30px' : 'none'};
         pointer-events: ${$isDragging ? 'none' : 'auto'};
-        
+
         ${Clip} {
             opacity: ${$isDragging ? 0.5 : 1};
         }
@@ -56,5 +55,5 @@ export const Clip = styled.div`
     position: relative;
     width: 100%;
     height: 100%;
-    background: rgb(24, 106, 165);
+    background: rgb(72, 94, 13);
 `;

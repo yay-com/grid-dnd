@@ -138,22 +138,6 @@ const Toolbar = () => {
     return (
         <S.Toolbar>
             <label>
-                <p>Columns</p>
-                <input
-                    value={columns}
-                    type="number"
-                    onChange={(e) => setColumns(Number(e.target.value))}
-                />
-            </label>
-            <label>
-                <p>Rows</p>
-                <input
-                    value={rows}
-                    type="number"
-                    onChange={(e) => setRows(Number(e.target.value))}
-                />
-            </label>
-            <label>
                 <p>Aspect Width</p>
                 <input
                     value={aspectWidth}
@@ -175,6 +159,22 @@ const Toolbar = () => {
                     value={width}
                     type="number"
                     onChange={(e) => setWidth(Number(e.target.value))}
+                />
+            </label>
+            <label>
+                <p>Columns</p>
+                <input
+                    value={columns}
+                    type="number"
+                    onChange={(e) => setColumns(Number(e.target.value))}
+                />
+            </label>
+            <label>
+                <p>Rows</p>
+                <input
+                    value={rows}
+                    type="number"
+                    onChange={(e) => setRows(Number(e.target.value))}
                 />
             </label>
             <S.Button onClick={onAddItem}>

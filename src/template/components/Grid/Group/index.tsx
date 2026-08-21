@@ -489,7 +489,6 @@ const Group = ({
             style={groupStyle}
             $isDragging={isDragging}
             $draggedOver={isBeingDraggedOver}
-            $isGrouped={items.length > 1}
         >
             <S.Clip>
                 <Items

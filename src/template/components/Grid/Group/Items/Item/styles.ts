@@ -7,6 +7,7 @@ export const Item = styled.div<{ $newItem?: boolean, $first: boolean, $last: boo
     position: absolute;
     top: 0;
     overflow: hidden;
+    transition: opacity .2s ease-out;
 
     ${({$newItem}) => $newItem && css`
         z-index: 1;
