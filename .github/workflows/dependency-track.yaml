@@ -1,0 +1,16 @@
+# Dependency-Track: uploads an SBOM of this repository to
+# https://dependency-track.in.yay.com on each push to main, where its
+# packages are checked for known vulnerabilities. Project "grid-dnd", version "main".
+# Created on the first upload. Visibility only: never fails CI.
+# Uses the shared workflow in yay-com/github-actions.
+name: Dependency-Track
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  dependency-track:
+    uses: yay-com/github-actions/.github/workflows/dependency-track.yml@main
+    secrets: inherit
